@@ -1,0 +1,10 @@
+pm4py==2.7.23.15
+pandas==3.0.3
+scipy==1.17.1
+matplotlib==3.10.9
+streamlit==1.67.0
+openai==3.60.0
+python-dotenv==1.2.4
+notebook==7.6.5
+ipykernel==7.4.0
+nbconvert==7.17.2
