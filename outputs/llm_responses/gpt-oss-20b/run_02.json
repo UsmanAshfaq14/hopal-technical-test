@@ -1,0 +1,608 @@
+{
+  "model_name": "gpt-oss-20b",
+  "provider": "groq",
+  "model_id": "openai/gpt-oss-20b",
+  "family": "OpenAI gpt-oss",
+  "size": "21B total, 3.6B active (MoE)",
+  "temperature": 1.0,
+  "max_tokens": 16000,
+  "reasoning_effort": "provider default",
+  "started_at": "2026-11-27T22:37:29+00:00",
+  "prompt_sha256": "cdd8c6868b9634e8d848494d9b560147050e443c03fc31858f5858ac63e05135",
+  "activities": [
+    "Attente box",
+    "Avis spécialiste",
+    "Biologie",
+    "Consultation médicale",
+    "Départ sans avis",
+    "Enregistrement accueil",
+    "Hospitalisation",
+    "Imagerie",
+    "Réévaluation médicale",
+    "Sortie domicile",
+    "Transfert autre établissement",
+    "Tri IAO"
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are an expert in process modelling. You are also the owner of the process of a hospital emergency department, and you know how patients flow through it. Your task is to build one process model that describes this process, based on the event data summarised below.\n\nWrite the model as ONE JSON object in the following language (POWL). A node is one of:\n\n- {\"type\": \"activity\", \"label\": \"<exact activity name>\"}\n- {\"type\": \"silent\"}\n  An invisible step. Use it to make something optional: {\"type\": \"xor\", \"children\": [X, {\"type\": \"silent\"}]}.\n- {\"type\": \"xor\", \"children\": [node, node, ...]}\n  Exclusive choice: exactly one child is executed. At least 2 children.\n- {\"type\": \"loop\", \"do\": node, \"redo\": node}\n  \"do\" is executed; then the loop either ends, or \"redo\" is executed followed by \"do\" again, any number of times.\n- {\"type\": \"partial_order\", \"nodes\": {\"id1\": node, \"id2\": node, ...}, \"order\": [[\"id1\", \"id2\"], ...]}\n  Every node is executed. [\"id1\", \"id2\"] means id1 must finish before id2 starts. Nodes that are not\n  ordered (directly or through other nodes) can run concurrently, in any order. A sequence is a\n  partial order whose order forms a chain.\n\nThe event log of the emergency department has exactly these activities:\n- Attente box\n- Avis spécialiste\n- Biologie\n- Consultation médicale\n- Départ sans avis\n- Enregistrement accueil\n- Hospitalisation\n- Imagerie\n- Réévaluation médicale\n- Sortie domicile\n- Transfert autre établissement\n- Tri IAO\n\nIf I have a process with the following process variants:\n\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Réévaluation médicale -> Sortie domicile ( frequency = 323  performance = 10827.635 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Sortie domicile ( frequency = 237  performance = 6006.603 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Réévaluation médicale -> Hospitalisation ( frequency = 150  performance = 17482.140 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Réévaluation médicale -> Sortie domicile ( frequency = 138  performance = 10887.855 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Hospitalisation ( frequency = 119  performance = 11776.899 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Départ sans avis ( frequency = 118  performance = 4095.856 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Imagerie -> Réévaluation médicale -> Sortie domicile ( frequency = 97  performance = 15257.629 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Biologie -> Réévaluation médicale -> Sortie domicile ( frequency = 97  performance = 14966.701 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Avis spécialiste -> Réévaluation médicale -> Sortie domicile ( frequency = 69  performance = 14090.609 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Réévaluation médicale -> Hospitalisation ( frequency = 66  performance = 17045.864 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Biologie -> Réévaluation médicale -> Hospitalisation ( frequency = 63  performance = 21024.175 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Imagerie -> Réévaluation médicale -> Hospitalisation ( frequency = 49  performance = 21333.796 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Avis spécialiste -> Réévaluation médicale -> Sortie domicile ( frequency = 45  performance = 8836.511 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Avis spécialiste -> Réévaluation médicale -> Sortie domicile ( frequency = 35  performance = 12825.829 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Avis spécialiste -> Réévaluation médicale -> Hospitalisation ( frequency = 29  performance = 18277.862 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Imagerie -> Avis spécialiste -> Réévaluation médicale -> Sortie domicile ( frequency = 28  performance = 16652.571 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Biologie -> Avis spécialiste -> Réévaluation médicale -> Sortie domicile ( frequency = 24  performance = 17472.875 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Avis spécialiste -> Réévaluation médicale -> Hospitalisation ( frequency = 20  performance = 17935.750 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Réévaluation médicale -> Transfert autre établissement ( frequency = 19  performance = 19239.421 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Avis spécialiste -> Réévaluation médicale -> Hospitalisation ( frequency = 16  performance = 15186.688 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Biologie -> Avis spécialiste -> Réévaluation médicale -> Hospitalisation ( frequency = 12  performance = 21272.750 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Imagerie -> Avis spécialiste -> Réévaluation médicale -> Hospitalisation ( frequency = 9  performance = 22075.556 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Réévaluation médicale -> Transfert autre établissement ( frequency = 9  performance = 19411.556 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Transfert autre établissement ( frequency = 9  performance = 13553.222 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Imagerie -> Réévaluation médicale -> Transfert autre établissement ( frequency = 7  performance = 27700.857 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Avis spécialiste -> Réévaluation médicale -> Transfert autre établissement ( frequency = 5  performance = 16852.200 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Biologie -> Réévaluation médicale -> Transfert autre établissement ( frequency = 3  performance = 24137.333 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Imagerie -> Biologie -> Avis spécialiste -> Réévaluation médicale -> Transfert autre établissement ( frequency = 2  performance = 25811.500 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Avis spécialiste -> Réévaluation médicale -> Transfert autre établissement ( frequency = 2  performance = 15070.000 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Imagerie -> Avis spécialiste -> Réévaluation médicale -> Transfert autre établissement ( frequency = 1  performance = 32270.000 )\n Enregistrement accueil -> Tri IAO -> Attente box -> Consultation médicale -> Biologie -> Avis spécialiste -> Réévaluation médicale -> Transfert autre établissement ( frequency = 1  performance = 12896.000 )\n\n\n\n\nIf I have a process with flow:\n\nTri IAO -> Attente box ( frequency = 1802  performance = 3476.464 )\nEnregistrement accueil -> Tri IAO ( frequency = 1802  performance = 517.135 )\nAttente box -> Consultation médicale ( frequency = 1684  performance = 1341.189 )\nRéévaluation médicale -> Sortie domicile ( frequency = 856  performance = 310.960 )\nConsultation médicale -> Biologie ( frequency = 782  performance = 4600.683 )\nBiologie -> Réévaluation médicale ( frequency = 655  performance = 984.618 )\nConsultation médicale -> Imagerie ( frequency = 474  performance = 3747.854 )\nRéévaluation médicale -> Hospitalisation ( frequency = 414  performance = 6424.585 )\nImagerie -> Réévaluation médicale ( frequency = 366  performance = 997.372 )\nAvis spécialiste -> Réévaluation médicale ( frequency = 298  performance = 1004.765 )\nConsultation médicale -> Sortie domicile ( frequency = 237  performance = 319.228 )\nImagerie -> Biologie ( frequency = 201  performance = 4572.632 )\nBiologie -> Imagerie ( frequency = 191  performance = 3931.733 )\nBiologie -> Avis spécialiste ( frequency = 137  performance = 2359.409 )\nConsultation médicale -> Hospitalisation ( frequency = 119  performance = 6588.588 )\nAttente box -> Départ sans avis ( frequency = 118  performance = 59.246 )\nImagerie -> Avis spécialiste ( frequency = 98  performance = 2341.959 )\nConsultation médicale -> Avis spécialiste ( frequency = 63  performance = 2556.825 )\nRéévaluation médicale -> Transfert autre établissement ( frequency = 49  performance = 8332.633 )\nConsultation médicale -> Transfert autre établissement ( frequency = 9  performance = 7063.111 )\n\n\n\n\n(frequency = number of occurrences; performance = mean duration in seconds)\n\nExample on a different process (order handling), to show the expected answer.\n\nActivities: Receive order, Check stock, Check credit, Ship goods, Send invoice, Send reminder, Receive payment, Reject order, Close order\n\nVariants:\n Receive order -> Check stock -> Check credit -> Ship goods -> Send invoice -> Receive payment -> Close order ( frequency = 40 )\n Receive order -> Check credit -> Check stock -> Ship goods -> Send invoice -> Send reminder -> Receive payment -> Close order ( frequency = 15 )\n Receive order -> Check stock -> Check credit -> Reject order -> Close order ( frequency = 8 )\n Receive order -> Check credit -> Check stock -> Ship goods -> Send invoice -> Send reminder -> Send reminder -> Receive payment -> Close order ( frequency = 3 )\n\nAnswer:\n```json\n{\"type\": \"partial_order\",\n \"nodes\": {\n   \"receive\": {\"type\": \"activity\", \"label\": \"Receive order\"},\n   \"stock\": {\"type\": \"activity\", \"label\": \"Check stock\"},\n   \"credit\": {\"type\": \"activity\", \"label\": \"Check credit\"},\n   \"decision\": {\"type\": \"xor\", \"children\": [\n     {\"type\": \"partial_order\",\n      \"nodes\": {\n        \"ship\": {\"type\": \"activity\", \"label\": \"Ship goods\"},\n        \"invoice\": {\"type\": \"activity\", \"label\": \"Send invoice\"},\n        \"reminders\": {\"type\": \"loop\", \"do\": {\"type\": \"silent\"},\n                      \"redo\": {\"type\": \"activity\", \"label\": \"Send reminder\"}},\n        \"pay\": {\"type\": \"activity\", \"label\": \"Receive payment\"}},\n      \"order\": [[\"ship\", \"invoice\"], [\"invoice\", \"reminders\"], [\"reminders\", \"pay\"]]},\n     {\"type\": \"activity\", \"label\": \"Reject order\"}]},\n   \"close\": {\"type\": \"activity\", \"label\": \"Close order\"}},\n \"order\": [[\"receive\", \"stock\"], [\"receive\", \"credit\"], [\"stock\", \"decision\"],\n           [\"credit\", \"decision\"], [\"decision\", \"close\"]]}\n```\nCheck stock and Check credit are unordered, so they can happen in any order.\n\nCommon errors to avoid:\n- Using a label that is not in the list of activities, or changing its spelling, case or accents.\n- A cycle in \"order\" (for example a before b and b before a). Use a loop node for repetition.\n- An xor with only one child.\n- An id in \"order\" that is not defined in \"nodes\" of the same partial order.\n- Modelling every variant as a separate branch of one big choice instead of the general process.\n- Leaving out an activity: every activity of the log must appear in the model.\n- Answering anything else than one JSON object: no explanation before or after it.\n\nNow answer with the JSON object of the emergency department process, in a ```json block."
+    },
+    {
+      "role": "assistant",
+      "content": "```json\n{\n  \"type\": \"partial_order\",\n  \"nodes\": {\n    \"enr\": {\"type\": \"activity\", \"label\": \"Enregistrement accueil\"},\n    \"tri\": {\"type\": \"activity\", \"label\": \"Tri IAO\"},\n    \"att\": {\"type\": \"activity\", \"label\": \"Attente box\"},\n    \"depart\": {\"type\": \"activity\", \"label\": \"Départ sans avis\"},\n    \"decision_attente\": {\"type\": \"xor\", \"children\": [\"depart\", \"consult_after\"]},\n    \"consult_after\": {\n      \"type\": \"partial_order\",\n      \"nodes\": {\n        \"consult\": {\"type\": \"activity\", \"label\": \"Consultation médicale\"},\n        \"decision_after_consult\": {\"type\": \"xor\", \"children\": [\"outcome_xor\", \"labs_path\", \"avis_only_path\"]}\n      },\n      \"order\": [[\"consult\", \"decision_after_consult\"]]\n    },\n    \"outcome_xor\": {\n      \"type\": \"xor\",\n      \"children\": [\n        {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"}\n      ]\n    },\n    \"labs_path\": {\n      \"type\": \"partial_order\",\n      \"nodes\": {\n        \"labs_loop\": {\n          \"type\": \"loop\",\n          \"do\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"lab_xor\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Biologie\"},\n                  {\"type\": \"activity\", \"label\": \"Imagerie\"}\n                ]\n              },\n              \"avis_opt\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Avis spécialiste\"},\n                  {\"type\": \"silent\"}\n                ]\n              }\n            },\n            \"order\": [[\"lab_xor\", \"avis_opt\"]]\n          },\n          \"redo\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"lab_xor\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Biologie\"},\n                  {\"type\": \"activity\", \"label\": \"Imagerie\"}\n                ]\n              },\n              \"avis_opt\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Avis spécialiste\"},\n                  {\"type\": \"silent\"}\n                ]\n              }\n            },\n            \"order\": [[\"lab_xor\", \"avis_opt\"]]\n          }\n        },\n        \"reevaluation\": {\"type\": \"activity\", \"label\": \"Réévaluation médicale\"},\n        \"hospital\": {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        \"sortie\": {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        \"transfert\": {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"},\n        \"outcome_xor\": {\n          \"type\": \"xor\",\n          \"children\": [\n            \"hospital\",\n            \"sortie\",\n            \"transfert\"\n          ]\n        }\n      },\n      \"order\": [[\"labs_loop\", \"reevaluation\"], [\"reevaluation\", \"outcome_xor\"]]\n    },\n    \"avis_only_path\": {\n      \"type\": \"partial_order\",\n      \"nodes\": {\n        \"avis\": {\"type\": \"activity\", \"label\": \"Avis spécialiste\"},\n        \"reevaluation\": {\"type\": \"activity\", \"label\": \"Réévaluation médicale\"},\n        \"hospital\": {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        \"sortie\": {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        \"transfert\": {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"},\n        \"outcome_xor\": {\n          \"type\": \"xor\",\n          \"children\": [\n            \"hospital\",\n            \"sortie\",\n            \"transfert\"\n          ]\n        }\n      },\n      \"order\": [[\"avis\", \"reevaluation\"], [\"reevaluation\", \"outcome_xor\"]]\n    }\n  },\n  \"order\": [\n    [\"enr\", \"tri\"],\n    [\"tri\", \"att\"],\n    [\"att\", \"decision_attente\"]\n  ]\n}\n```"
+    },
+    {
+      "role": "user",
+      "content": "Your model has the following errors:\n- [schema] root.nodes.decision_attente.children[0]: a node must be a JSON object\n- [schema] root.nodes.decision_attente.children[1]: a node must be a JSON object\n- [schema] root.nodes.consult_after.nodes.decision_after_consult.children[0]: a node must be a JSON object\n- [schema] root.nodes.consult_after.nodes.decision_after_consult.children[1]: a node must be a JSON object\n- [schema] root.nodes.consult_after.nodes.decision_after_consult.children[2]: a node must be a JSON object\n- [schema] root.nodes.labs_path.nodes.outcome_xor.children[0]: a node must be a JSON object\n- [schema] root.nodes.labs_path.nodes.outcome_xor.children[1]: a node must be a JSON object\n- [schema] root.nodes.labs_path.nodes.outcome_xor.children[2]: a node must be a JSON object\n- [schema] root.nodes.avis_only_path.nodes.outcome_xor.children[0]: a node must be a JSON object\n- [schema] root.nodes.avis_only_path.nodes.outcome_xor.children[1]: a node must be a JSON object\n- [schema] root.nodes.avis_only_path.nodes.outcome_xor.children[2]: a node must be a JSON object\n\nFix them and answer with the corrected JSON object only, in a ```json block."
+    },
+    {
+      "role": "assistant",
+      "content": "```json\n{\n  \"type\": \"partial_order\",\n  \"nodes\": {\n    \"enr\": {\"type\": \"activity\", \"label\": \"Enregistrement accueil\"},\n    \"tri\": {\"type\": \"activity\", \"label\": \"Tri IAO\"},\n    \"att\": {\"type\": \"activity\", \"label\": \"Attente box\"},\n    \"depart\": {\"type\": \"activity\", \"label\": \"Départ sans avis\"},\n    \"consult\": {\"type\": \"activity\", \"label\": \"Consultation médicale\"},\n    \"labs_loop_optional\": {\n      \"type\": \"xor\",\n      \"children\": [\n        {\n          \"type\": \"loop\",\n          \"do\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"biologie\": {\"type\": \"activity\", \"label\": \"Biologie\"},\n              \"imagerie\": {\"type\": \"activity\", \"label\": \"Imagerie\"},\n              \"avis\": {\"type\": \"activity\", \"label\": \"Avis spécialiste\"}\n            },\n            \"order\": []\n          },\n          \"redo\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"biologie\": {\"type\": \"activity\", \"label\": \"Biologie\"},\n              \"imagerie\": {\"type\": \"activity\", \"label\": \"Imagerie\"},\n              \"avis\": {\"type\": \"activity\", \"label\": \"Avis spécialiste\"}\n            },\n            \"order\": []\n          }\n        },\n        {\"type\": \"silent\"}\n      ]\n    },\n    \"reevalu\": {\"type\": \"activity\", \"label\": \"Réévaluation médicale\"},\n    \"outcome_xor\": {\n      \"type\": \"xor\",\n      \"children\": [\n        {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"}\n      ]\n    }\n  },\n  \"order\": [\n    [\"enr\", \"tri\"],\n    [\"tri\", \"att\"],\n    [\"att\", \"depart\"],\n    [\"att\", \"consult\"],\n    [\"consult\", \"labs_loop_optional\"],\n    [\"labs_loop_optional\", \"reevalu\"],\n    [\"reevalu\", \"outcome_xor\"]\n  ]\n}\n```"
+    }
+  ],
+  "attempts": [
+    {
+      "reply": "```json\n{\n  \"type\": \"partial_order\",\n  \"nodes\": {\n    \"enr\": {\"type\": \"activity\", \"label\": \"Enregistrement accueil\"},\n    \"tri\": {\"type\": \"activity\", \"label\": \"Tri IAO\"},\n    \"att\": {\"type\": \"activity\", \"label\": \"Attente box\"},\n    \"depart\": {\"type\": \"activity\", \"label\": \"Départ sans avis\"},\n    \"decision_attente\": {\"type\": \"xor\", \"children\": [\"depart\", \"consult_after\"]},\n    \"consult_after\": {\n      \"type\": \"partial_order\",\n      \"nodes\": {\n        \"consult\": {\"type\": \"activity\", \"label\": \"Consultation médicale\"},\n        \"decision_after_consult\": {\"type\": \"xor\", \"children\": [\"outcome_xor\", \"labs_path\", \"avis_only_path\"]}\n      },\n      \"order\": [[\"consult\", \"decision_after_consult\"]]\n    },\n    \"outcome_xor\": {\n      \"type\": \"xor\",\n      \"children\": [\n        {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"}\n      ]\n    },\n    \"labs_path\": {\n      \"type\": \"partial_order\",\n      \"nodes\": {\n        \"labs_loop\": {\n          \"type\": \"loop\",\n          \"do\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"lab_xor\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Biologie\"},\n                  {\"type\": \"activity\", \"label\": \"Imagerie\"}\n                ]\n              },\n              \"avis_opt\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Avis spécialiste\"},\n                  {\"type\": \"silent\"}\n                ]\n              }\n            },\n            \"order\": [[\"lab_xor\", \"avis_opt\"]]\n          },\n          \"redo\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"lab_xor\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Biologie\"},\n                  {\"type\": \"activity\", \"label\": \"Imagerie\"}\n                ]\n              },\n              \"avis_opt\": {\n                \"type\": \"xor\",\n                \"children\": [\n                  {\"type\": \"activity\", \"label\": \"Avis spécialiste\"},\n                  {\"type\": \"silent\"}\n                ]\n              }\n            },\n            \"order\": [[\"lab_xor\", \"avis_opt\"]]\n          }\n        },\n        \"reevaluation\": {\"type\": \"activity\", \"label\": \"Réévaluation médicale\"},\n        \"hospital\": {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        \"sortie\": {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        \"transfert\": {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"},\n        \"outcome_xor\": {\n          \"type\": \"xor\",\n          \"children\": [\n            \"hospital\",\n            \"sortie\",\n            \"transfert\"\n          ]\n        }\n      },\n      \"order\": [[\"labs_loop\", \"reevaluation\"], [\"reevaluation\", \"outcome_xor\"]]\n    },\n    \"avis_only_path\": {\n      \"type\": \"partial_order\",\n      \"nodes\": {\n        \"avis\": {\"type\": \"activity\", \"label\": \"Avis spécialiste\"},\n        \"reevaluation\": {\"type\": \"activity\", \"label\": \"Réévaluation médicale\"},\n        \"hospital\": {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        \"sortie\": {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        \"transfert\": {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"},\n        \"outcome_xor\": {\n          \"type\": \"xor\",\n          \"children\": [\n            \"hospital\",\n            \"sortie\",\n            \"transfert\"\n          ]\n        }\n      },\n      \"order\": [[\"avis\", \"reevaluation\"], [\"reevaluation\", \"outcome_xor\"]]\n    }\n  },\n  \"order\": [\n    [\"enr\", \"tri\"],\n    [\"tri\", \"att\"],\n    [\"att\", \"decision_attente\"]\n  ]\n}\n```",
+      "json": {
+        "type": "partial_order",
+        "nodes": {
+          "enr": {
+            "type": "activity",
+            "label": "Enregistrement accueil"
+          },
+          "tri": {
+            "type": "activity",
+            "label": "Tri IAO"
+          },
+          "att": {
+            "type": "activity",
+            "label": "Attente box"
+          },
+          "depart": {
+            "type": "activity",
+            "label": "Départ sans avis"
+          },
+          "decision_attente": {
+            "type": "xor",
+            "children": [
+              "depart",
+              "consult_after"
+            ]
+          },
+          "consult_after": {
+            "type": "partial_order",
+            "nodes": {
+              "consult": {
+                "type": "activity",
+                "label": "Consultation médicale"
+              },
+              "decision_after_consult": {
+                "type": "xor",
+                "children": [
+                  "outcome_xor",
+                  "labs_path",
+                  "avis_only_path"
+                ]
+              }
+            },
+            "order": [
+              [
+                "consult",
+                "decision_after_consult"
+              ]
+            ]
+          },
+          "outcome_xor": {
+            "type": "xor",
+            "children": [
+              {
+                "type": "activity",
+                "label": "Hospitalisation"
+              },
+              {
+                "type": "activity",
+                "label": "Sortie domicile"
+              },
+              {
+                "type": "activity",
+                "label": "Transfert autre établissement"
+              }
+            ]
+          },
+          "labs_path": {
+            "type": "partial_order",
+            "nodes": {
+              "labs_loop": {
+                "type": "loop",
+                "do": {
+                  "type": "partial_order",
+                  "nodes": {
+                    "lab_xor": {
+                      "type": "xor",
+                      "children": [
+                        {
+                          "type": "activity",
+                          "label": "Biologie"
+                        },
+                        {
+                          "type": "activity",
+                          "label": "Imagerie"
+                        }
+                      ]
+                    },
+                    "avis_opt": {
+                      "type": "xor",
+                      "children": [
+                        {
+                          "type": "activity",
+                          "label": "Avis spécialiste"
+                        },
+                        {
+                          "type": "silent"
+                        }
+                      ]
+                    }
+                  },
+                  "order": [
+                    [
+                      "lab_xor",
+                      "avis_opt"
+                    ]
+                  ]
+                },
+                "redo": {
+                  "type": "partial_order",
+                  "nodes": {
+                    "lab_xor": {
+                      "type": "xor",
+                      "children": [
+                        {
+                          "type": "activity",
+                          "label": "Biologie"
+                        },
+                        {
+                          "type": "activity",
+                          "label": "Imagerie"
+                        }
+                      ]
+                    },
+                    "avis_opt": {
+                      "type": "xor",
+                      "children": [
+                        {
+                          "type": "activity",
+                          "label": "Avis spécialiste"
+                        },
+                        {
+                          "type": "silent"
+                        }
+                      ]
+                    }
+                  },
+                  "order": [
+                    [
+                      "lab_xor",
+                      "avis_opt"
+                    ]
+                  ]
+                }
+              },
+              "reevaluation": {
+                "type": "activity",
+                "label": "Réévaluation médicale"
+              },
+              "hospital": {
+                "type": "activity",
+                "label": "Hospitalisation"
+              },
+              "sortie": {
+                "type": "activity",
+                "label": "Sortie domicile"
+              },
+              "transfert": {
+                "type": "activity",
+                "label": "Transfert autre établissement"
+              },
+              "outcome_xor": {
+                "type": "xor",
+                "children": [
+                  "hospital",
+                  "sortie",
+                  "transfert"
+                ]
+              }
+            },
+            "order": [
+              [
+                "labs_loop",
+                "reevaluation"
+              ],
+              [
+                "reevaluation",
+                "outcome_xor"
+              ]
+            ]
+          },
+          "avis_only_path": {
+            "type": "partial_order",
+            "nodes": {
+              "avis": {
+                "type": "activity",
+                "label": "Avis spécialiste"
+              },
+              "reevaluation": {
+                "type": "activity",
+                "label": "Réévaluation médicale"
+              },
+              "hospital": {
+                "type": "activity",
+                "label": "Hospitalisation"
+              },
+              "sortie": {
+                "type": "activity",
+                "label": "Sortie domicile"
+              },
+              "transfert": {
+                "type": "activity",
+                "label": "Transfert autre établissement"
+              },
+              "outcome_xor": {
+                "type": "xor",
+                "children": [
+                  "hospital",
+                  "sortie",
+                  "transfert"
+                ]
+              }
+            },
+            "order": [
+              [
+                "avis",
+                "reevaluation"
+              ],
+              [
+                "reevaluation",
+                "outcome_xor"
+              ]
+            ]
+          }
+        },
+        "order": [
+          [
+            "enr",
+            "tri"
+          ],
+          [
+            "tri",
+            "att"
+          ],
+          [
+            "att",
+            "decision_attente"
+          ]
+        ]
+      },
+      "errors": [
+        {
+          "category": "schema",
+          "message": "root.nodes.decision_attente.children[0]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.decision_attente.children[1]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.consult_after.nodes.decision_after_consult.children[0]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.consult_after.nodes.decision_after_consult.children[1]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.consult_after.nodes.decision_after_consult.children[2]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.labs_path.nodes.outcome_xor.children[0]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.labs_path.nodes.outcome_xor.children[1]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.labs_path.nodes.outcome_xor.children[2]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.avis_only_path.nodes.outcome_xor.children[0]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.avis_only_path.nodes.outcome_xor.children[1]: a node must be a JSON object"
+        },
+        {
+          "category": "schema",
+          "message": "root.nodes.avis_only_path.nodes.outcome_xor.children[2]: a node must be a JSON object"
+        }
+      ],
+      "latency_s": 12.66,
+      "usage": {
+        "prompt_tokens": 2769,
+        "completion_tokens": 11440,
+        "total_tokens": 14209
+      },
+      "finish_reason": "stop",
+      "api_retries": []
+    },
+    {
+      "reply": "```json\n{\n  \"type\": \"partial_order\",\n  \"nodes\": {\n    \"enr\": {\"type\": \"activity\", \"label\": \"Enregistrement accueil\"},\n    \"tri\": {\"type\": \"activity\", \"label\": \"Tri IAO\"},\n    \"att\": {\"type\": \"activity\", \"label\": \"Attente box\"},\n    \"depart\": {\"type\": \"activity\", \"label\": \"Départ sans avis\"},\n    \"consult\": {\"type\": \"activity\", \"label\": \"Consultation médicale\"},\n    \"labs_loop_optional\": {\n      \"type\": \"xor\",\n      \"children\": [\n        {\n          \"type\": \"loop\",\n          \"do\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"biologie\": {\"type\": \"activity\", \"label\": \"Biologie\"},\n              \"imagerie\": {\"type\": \"activity\", \"label\": \"Imagerie\"},\n              \"avis\": {\"type\": \"activity\", \"label\": \"Avis spécialiste\"}\n            },\n            \"order\": []\n          },\n          \"redo\": {\n            \"type\": \"partial_order\",\n            \"nodes\": {\n              \"biologie\": {\"type\": \"activity\", \"label\": \"Biologie\"},\n              \"imagerie\": {\"type\": \"activity\", \"label\": \"Imagerie\"},\n              \"avis\": {\"type\": \"activity\", \"label\": \"Avis spécialiste\"}\n            },\n            \"order\": []\n          }\n        },\n        {\"type\": \"silent\"}\n      ]\n    },\n    \"reevalu\": {\"type\": \"activity\", \"label\": \"Réévaluation médicale\"},\n    \"outcome_xor\": {\n      \"type\": \"xor\",\n      \"children\": [\n        {\"type\": \"activity\", \"label\": \"Hospitalisation\"},\n        {\"type\": \"activity\", \"label\": \"Sortie domicile\"},\n        {\"type\": \"activity\", \"label\": \"Transfert autre établissement\"}\n      ]\n    }\n  },\n  \"order\": [\n    [\"enr\", \"tri\"],\n    [\"tri\", \"att\"],\n    [\"att\", \"depart\"],\n    [\"att\", \"consult\"],\n    [\"consult\", \"labs_loop_optional\"],\n    [\"labs_loop_optional\", \"reevalu\"],\n    [\"reevalu\", \"outcome_xor\"]\n  ]\n}\n```",
+      "json": {
+        "type": "partial_order",
+        "nodes": {
+          "enr": {
+            "type": "activity",
+            "label": "Enregistrement accueil"
+          },
+          "tri": {
+            "type": "activity",
+            "label": "Tri IAO"
+          },
+          "att": {
+            "type": "activity",
+            "label": "Attente box"
+          },
+          "depart": {
+            "type": "activity",
+            "label": "Départ sans avis"
+          },
+          "consult": {
+            "type": "activity",
+            "label": "Consultation médicale"
+          },
+          "labs_loop_optional": {
+            "type": "xor",
+            "children": [
+              {
+                "type": "loop",
+                "do": {
+                  "type": "partial_order",
+                  "nodes": {
+                    "biologie": {
+                      "type": "activity",
+                      "label": "Biologie"
+                    },
+                    "imagerie": {
+                      "type": "activity",
+                      "label": "Imagerie"
+                    },
+                    "avis": {
+                      "type": "activity",
+                      "label": "Avis spécialiste"
+                    }
+                  },
+                  "order": []
+                },
+                "redo": {
+                  "type": "partial_order",
+                  "nodes": {
+                    "biologie": {
+                      "type": "activity",
+                      "label": "Biologie"
+                    },
+                    "imagerie": {
+                      "type": "activity",
+                      "label": "Imagerie"
+                    },
+                    "avis": {
+                      "type": "activity",
+                      "label": "Avis spécialiste"
+                    }
+                  },
+                  "order": []
+                }
+              },
+              {
+                "type": "silent"
+              }
+            ]
+          },
+          "reevalu": {
+            "type": "activity",
+            "label": "Réévaluation médicale"
+          },
+          "outcome_xor": {
+            "type": "xor",
+            "children": [
+              {
+                "type": "activity",
+                "label": "Hospitalisation"
+              },
+              {
+                "type": "activity",
+                "label": "Sortie domicile"
+              },
+              {
+                "type": "activity",
+                "label": "Transfert autre établissement"
+              }
+            ]
+          }
+        },
+        "order": [
+          [
+            "enr",
+            "tri"
+          ],
+          [
+            "tri",
+            "att"
+          ],
+          [
+            "att",
+            "depart"
+          ],
+          [
+            "att",
+            "consult"
+          ],
+          [
+            "consult",
+            "labs_loop_optional"
+          ],
+          [
+            "labs_loop_optional",
+            "reevalu"
+          ],
+          [
+            "reevalu",
+            "outcome_xor"
+          ]
+        ]
+      },
+      "errors": [],
+      "latency_s": 2.7,
+      "usage": {
+        "prompt_tokens": 4003,
+        "completion_tokens": 2295,
+        "total_tokens": 6298
+      },
+      "finish_reason": "stop",
+      "api_retries": [
+        {
+          "error": "RateLimitError",
+          "message": "Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m8fdtyg8efds94ykqgnbcpjm` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7983, Requested 4136. Please try again in 30.8925s. Need more tokens? Upgrade to Dev Tier today at https://consol",
+          "wait_s": 32.0
+        }
+      ]
+    }
+  ],
+  "final_model": {
+    "type": "partial_order",
+    "nodes": {
+      "enr": {
+        "type": "activity",
+        "label": "Enregistrement accueil"
+      },
+      "tri": {
+        "type": "activity",
+        "label": "Tri IAO"
+      },
+      "att": {
+        "type": "activity",
+        "label": "Attente box"
+      },
+      "depart": {
+        "type": "activity",
+        "label": "Départ sans avis"
+      },
+      "consult": {
+        "type": "activity",
+        "label": "Consultation médicale"
+      },
+      "labs_loop_optional": {
+        "type": "xor",
+        "children": [
+          {
+            "type": "loop",
+            "do": {
+              "type": "partial_order",
+              "nodes": {
+                "biologie": {
+                  "type": "activity",
+                  "label": "Biologie"
+                },
+                "imagerie": {
+                  "type": "activity",
+                  "label": "Imagerie"
+                },
+                "avis": {
+                  "type": "activity",
+                  "label": "Avis spécialiste"
+                }
+              },
+              "order": []
+            },
+            "redo": {
+              "type": "partial_order",
+              "nodes": {
+                "biologie": {
+                  "type": "activity",
+                  "label": "Biologie"
+                },
+                "imagerie": {
+                  "type": "activity",
+                  "label": "Imagerie"
+                },
+                "avis": {
+                  "type": "activity",
+                  "label": "Avis spécialiste"
+                }
+              },
+              "order": []
+            }
+          },
+          {
+            "type": "silent"
+          }
+        ]
+      },
+      "reevalu": {
+        "type": "activity",
+        "label": "Réévaluation médicale"
+      },
+      "outcome_xor": {
+        "type": "xor",
+        "children": [
+          {
+            "type": "activity",
+            "label": "Hospitalisation"
+          },
+          {
+            "type": "activity",
+            "label": "Sortie domicile"
+          },
+          {
+            "type": "activity",
+            "label": "Transfert autre établissement"
+          }
+        ]
+      }
+    },
+    "order": [
+      [
+        "enr",
+        "tri"
+      ],
+      [
+        "tri",
+        "att"
+      ],
+      [
+        "att",
+        "depart"
+      ],
+      [
+        "att",
+        "consult"
+      ],
+      [
+        "consult",
+        "labs_loop_optional"
+      ],
+      [
+        "labs_loop_optional",
+        "reevalu"
+      ],
+      [
+        "reevalu",
+        "outcome_xor"
+      ]
+    ]
+  },
+  "status": "success",
+  "run": 2
+}

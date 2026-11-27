@@ -18,6 +18,8 @@ from src.llm_config import PROVIDERS  # noqa: E402
 def main():
     load_dotenv(PROJECT_ROOT / ".env")
     for name, cfg in PROVIDERS.items():
+        if cfg["api_key_env"] is None:  # the mock needs no key
+            continue
         print(f"=== {name} ===")
         api_key = os.getenv(cfg["api_key_env"])
         if not api_key:
