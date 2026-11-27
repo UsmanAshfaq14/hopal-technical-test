@@ -1,13 +1,17 @@
 ## Evaluation protocol
 
 Written after a one-run pilot per model and before the full benchmark results were analysed.
-The prompt was not changed after the pilot, so the pilot run counts as run 1 of the gpt-oss and
-Qwen models. Gemini was switched from 3.6 Flash to 3.5 Flash after the pilot, so all 10 of its
-runs come from the benchmark itself.
+The prompt was not changed after the pilot, so the pilot run counts as run 1 of each model.
+
+Gemini model: gemini-3.6-flash, the newest Flash model that answered reliably on the free tier
+(3.8 and 3.7 failed 2 of 4 test calls each). After a misunderstanding, the benchmark was briefly
+run with gemini-3.5-flash; it was switched back before any result was analysed. Those 8 runs are
+not part of the benchmark and are kept in outputs/excluded_runs/gemini-3-5-flash/. Gemini 3.6
+pilot runs 2 and 3 were deleted by mistake during that switch; run 1 was restored from git.
 
 Question: which LLM builds the process model most faithful to the cleaned log?
 
-Models: Gemini 3.5 Flash (Google), gpt-oss-120b and gpt-oss-20b (OpenAI open weights, two sizes
+Models: Gemini 3.6 Flash (Google), gpt-oss-120b and gpt-oss-20b (OpenAI open weights, two sizes
 of one family), Qwen3.8-27B (Alibaba, open weights).
 
 Identical setup for every model: same prompt (sha256 cdd8c6868b96…), temperature 1.0,
