@@ -1,2 +1,4 @@
-# keep the raw data byte-identical so its SHA-256 matches the README
+# keep the raw data and the raw LLM records byte-identical across platforms
 data/*.csv -text
+outputs/llm_responses/** -text
+outputs/excluded_runs/** -text
