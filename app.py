@@ -18,7 +18,7 @@ from src import llm_config as cfg
 from src.cleaning import OUT_DIR, PROJECT_ROOT, load_clean_log
 from src.llm_pipeline import evaluate_record, generate_model, load_records, model_slug
 from src.powl_json import to_powl
-from src.reference_model import discover_reference_model, evaluate_model, model_size, petri_net_dot
+from src.reference_model import discover_reference_model, evaluate_model, petri_net_dot
 
 LIVE_DIR = OUT_DIR / "live_runs"  # kept apart from llm_responses, which the benchmark counts
 RUNS_CSV = OUT_DIR / "llm_runs.csv"

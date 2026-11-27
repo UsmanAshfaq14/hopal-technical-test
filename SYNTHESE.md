@@ -39,3 +39,13 @@ Analysis:
 - Decision rule: the most faithful LLM has the highest median F1, provided its difference with
   the others is significant after Holm correction. Otherwise the models are reported as tied and
   compared on fitting traces, then on success rate.
+
+Amendment, made before the results were analysed: on Groq's free tier, some gpt-oss-20b requests
+were rejected as too large for the 8,000 tokens-per-minute limit, apparently because the provider
+counted input plus max_tokens against it. Identical requests were accepted at other times. The
+rejections happened on the first request, before the model produced any output, so they say nothing
+about the model: these runs are excluded (kept in outputs/excluded_runs/gpt-oss-20b/) and were
+retried later with the same settings. Lowering max_tokens for this model only would have truncated
+its answers (it uses about 11,000 output tokens) and broken the identical setup. The first rejection
+crashed the benchmark before the failure was recorded, and that run was re-run. In total, X requests
+were rejected, and gpt-oss-20b ends with Y valid runs.

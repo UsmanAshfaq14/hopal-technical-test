@@ -70,6 +70,10 @@ def call_llm(model_name, messages):
             print(f"    API {type(exc).__name__}, retrying in {wait:.0f} s")
             time.sleep(wait)
             continue
+        except openai.APIStatusError as exc:
+            # not worth retrying, e.g. 413 when a request exceeds the free tier's tokens per minute
+            retries.append({"error": f"{type(exc).__name__} {exc.status_code}", "message": str(exc)[:300]})
+            raise ApiFailed(retries)
         choice = response.choices[0]
         usage = response.usage
         return {"text": choice.message.content or "", "finish_reason": choice.finish_reason,
