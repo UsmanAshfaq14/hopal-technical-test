@@ -1,0 +1,5 @@
+model,runs,api_failed,success_rate,fitness_mean,fitness_sd,fitness_median,fitness_min,fitness_max,precision_mean,precision_sd,precision_median,precision_min,precision_max,f1_mean,f1_sd,f1_median,f1_min,f1_max,total_errors_mean,n_fix_iterations_mean,n_missing_activities_mean,transitions_mean,latency_s_mean,total_tokens_mean
+Gemini 3.6 Flash,1,0,1.0,0.9999,,0.9999,0.9999,0.9999,0.9431,,0.9431,0.9431,0.9431,0.9707,,0.9707,0.9707,0.9707,0.0,0.0,0.0,21.0,25.84,9101.0
+gpt-oss-120b,1,0,1.0,0.9849,,0.9849,0.9849,0.9849,0.94,,0.94,0.94,0.94,0.9619,,0.9619,0.9619,0.9619,0.0,0.0,0.0,24.0,6.05,5551.0
+gpt-oss-20b,1,0,1.0,1.0,,1.0,1.0,1.0,0.9341,,0.9341,0.9341,0.9341,0.9659,,0.9659,0.9659,0.9659,0.0,0.0,0.0,24.0,12.4,14045.0
+Qwen3.8-27B,1,0,1.0,0.8396,,0.8396,0.8396,0.8396,0.9838,,0.9838,0.9838,0.9838,0.906,,0.906,0.906,0.906,1.0,1.0,0.0,14.0,2.74,7842.0

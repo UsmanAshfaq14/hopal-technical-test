@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <pnml>
-  <net id="imdf_net_1795816327.6295552" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+  <net id="imdf_net_1795817438.0029306" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
     <name>
-      <text>imdf_net_1795816327.6295552</text>
+      <text>imdf_net_1795817438.0029306</text>
     </name>
     <page id="n0">
       <place id="source">
@@ -13,9 +13,19 @@
           <text>1</text>
         </initialMarking>
       </place>
-      <place id="sink">
+      <place id="p_5">
         <name>
-          <text>sink</text>
+          <text>p_5</text>
+        </name>
+      </place>
+      <place id="p_9">
+        <name>
+          <text>p_9</text>
+        </name>
+      </place>
+      <place id="p_10">
+        <name>
+          <text>p_10</text>
         </name>
       </place>
       <place id="p_3">
@@ -28,6 +38,11 @@
           <text>p_4</text>
         </name>
       </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
       <place id="p_6">
         <name>
           <text>p_6</text>
@@ -38,29 +53,14 @@
           <text>p_7</text>
         </name>
       </place>
-      <place id="p_9">
-        <name>
-          <text>p_9</text>
-        </name>
-      </place>
-      <place id="p_11">
-        <name>
-          <text>p_11</text>
-        </name>
-      </place>
-      <place id="p_5">
-        <name>
-          <text>p_5</text>
-        </name>
-      </place>
       <place id="p_8">
         <name>
           <text>p_8</text>
         </name>
       </place>
-      <place id="p_10">
+      <place id="p_11">
         <name>
-          <text>p_10</text>
+          <text>p_11</text>
         </name>
       </place>
       <place id="p_12">
@@ -73,82 +73,7 @@
           <text>p_13</text>
         </name>
       </place>
-      <transition id="b3f69866-ed42-4ec2-ac8b-beae65b39192">
-        <name>
-          <text>Biologie</text>
-        </name>
-      </transition>
-      <transition id="0a2c1c32-5f9f-406d-bd1e-d086c157f402">
-        <name>
-          <text>Hospitalisation</text>
-        </name>
-      </transition>
-      <transition id="e8cb0606-841e-4f0b-a445-9c991fc67130">
-        <name>
-          <text>Attente box</text>
-        </name>
-      </transition>
-      <transition id="skip_5">
-        <name>
-          <text>skip_5</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="64f89a67-9621-434f-b9f8-b960782ab8d2"/>
-      </transition>
-      <transition id="765a58c5-316d-44ec-95e4-841f4e85bcf8">
-        <name>
-          <text>Départ sans avis</text>
-        </name>
-      </transition>
-      <transition id="baa52d85-5cb4-4686-b281-09af22ff4d11">
-        <name>
-          <text>Avis spécialiste</text>
-        </name>
-      </transition>
-      <transition id="35aed419-7a2f-4aec-ab7a-0c6db044e205">
-        <name>
-          <text>Tri IAO</text>
-        </name>
-      </transition>
-      <transition id="tauSplit_3">
-        <name>
-          <text>tauSplit_3</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d7c3996c-99ca-469a-8777-7db77f09a599"/>
-      </transition>
-      <transition id="skip_6">
-        <name>
-          <text>skip_6</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="449ad54d-eec8-47a0-b50c-ee17c118e63f"/>
-      </transition>
-      <transition id="8f990184-a5c9-49dc-bf71-646b0b9810fd">
-        <name>
-          <text>Transfert autre établissement</text>
-        </name>
-      </transition>
-      <transition id="77fe08b0-5161-49e8-95d5-0e2b556d68f3">
-        <name>
-          <text>Consultation médicale</text>
-        </name>
-      </transition>
-      <transition id="d89ceb90-c868-42cb-ba22-3761bb2a5d4d">
-        <name>
-          <text>Enregistrement accueil</text>
-        </name>
-      </transition>
-      <transition id="skip_2">
-        <name>
-          <text>skip_2</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="dc41ca92-52e8-4b5e-948e-5d0ed817f4cf"/>
-      </transition>
-      <transition id="tauJoin_4">
-        <name>
-          <text>tauJoin_4</text>
-        </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e5dd8eb0-3070-4418-be6e-1cf1c16c59d6"/>
-      </transition>
-      <transition id="c3c20198-a67a-4d95-8d1c-53efe0bb6919">
+      <transition id="b2bb2258-ce89-420a-9d9b-396f51ae2cc9">
         <name>
           <text>Imagerie</text>
         </name>
@@ -157,64 +82,139 @@
         <name>
           <text>skip_7</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="de89b16c-16a3-4664-8615-da95e7492f30"/>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4e02674c-318c-4206-9829-0f86fa04d497"/>
       </transition>
-      <transition id="41122339-aa9b-4a68-9298-389394aef8fb">
+      <transition id="e89ff736-3df8-45a3-8b31-ec685cfeae5f">
         <name>
-          <text>Sortie domicile</text>
+          <text>Départ sans avis</text>
+        </name>
+      </transition>
+      <transition id="3e2c7de0-3b02-4707-bd26-4b724ede5b38">
+        <name>
+          <text>Attente box</text>
+        </name>
+      </transition>
+      <transition id="skip_2">
+        <name>
+          <text>skip_2</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6e1a35f7-c6a2-4fa6-af7e-41dfe6c06c5d"/>
+      </transition>
+      <transition id="2fe10dbd-dab4-43d4-a4cf-71437bf32b53">
+        <name>
+          <text>Transfert autre établissement</text>
+        </name>
+      </transition>
+      <transition id="37771171-7f47-4312-9c38-d3974f734024">
+        <name>
+          <text>Tri IAO</text>
+        </name>
+      </transition>
+      <transition id="49f6131a-8030-448c-b66d-eb9d12b38944">
+        <name>
+          <text>Réévaluation médicale</text>
+        </name>
+      </transition>
+      <transition id="ab4ae799-9cdb-4753-8c95-43d0a57fbe03">
+        <name>
+          <text>Hospitalisation</text>
         </name>
       </transition>
       <transition id="skip_1">
         <name>
           <text>skip_1</text>
         </name>
-        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9d31d5e5-d7bb-44a3-8e0a-b43b9d26e695"/>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bcdca876-0ca0-4943-aaec-166835fcfe72"/>
       </transition>
-      <transition id="b28b0d32-dc23-4411-9973-0fc15ab2e2a7">
+      <transition id="f5cf1429-ad78-43c4-95db-5d13ef04bda8">
         <name>
-          <text>Réévaluation médicale</text>
+          <text>Avis spécialiste</text>
         </name>
       </transition>
-      <arc id="1551616061952" source="d89ceb90-c868-42cb-ba22-3761bb2a5d4d" target="p_3"/>
-      <arc id="1551616051200" source="77fe08b0-5161-49e8-95d5-0e2b556d68f3" target="p_6"/>
-      <arc id="1551616058496" source="p_10" target="tauJoin_4"/>
-      <arc id="1551616059648" source="b3f69866-ed42-4ec2-ac8b-beae65b39192" target="p_10"/>
-      <arc id="1551616062720" source="p_13" target="b28b0d32-dc23-4411-9973-0fc15ab2e2a7"/>
-      <arc id="1551616063488" source="p_7" target="0a2c1c32-5f9f-406d-bd1e-d086c157f402"/>
-      <arc id="1551616052496" source="35aed419-7a2f-4aec-ab7a-0c6db044e205" target="p_4"/>
-      <arc id="1551616055952" source="p_4" target="e8cb0606-841e-4f0b-a445-9c991fc67130"/>
-      <arc id="1551616063248" source="p_6" target="skip_2"/>
-      <arc id="1551616060560" source="skip_2" target="p_8"/>
-      <arc id="1551616052112" source="p_11" target="skip_6"/>
-      <arc id="1551616049568" source="p_3" target="35aed419-7a2f-4aec-ab7a-0c6db044e205"/>
-      <arc id="1551616054944" source="e8cb0606-841e-4f0b-a445-9c991fc67130" target="p_5"/>
-      <arc id="1551616054176" source="p_5" target="77fe08b0-5161-49e8-95d5-0e2b556d68f3"/>
-      <arc id="1551616064928" source="tauJoin_4" target="p_8"/>
-      <arc id="1551616056096" source="p_9" target="b3f69866-ed42-4ec2-ac8b-beae65b39192"/>
-      <arc id="1551616063392" source="skip_6" target="p_12"/>
-      <arc id="1551616051872" source="p_8" target="baa52d85-5cb4-4686-b281-09af22ff4d11"/>
-      <arc id="1551616054560" source="baa52d85-5cb4-4686-b281-09af22ff4d11" target="p_13"/>
-      <arc id="1551616051488" source="8f990184-a5c9-49dc-bf71-646b0b9810fd" target="sink"/>
-      <arc id="1551616059696" source="source" target="d89ceb90-c868-42cb-ba22-3761bb2a5d4d"/>
-      <arc id="1551616049328" source="p_9" target="skip_5"/>
-      <arc id="1551616065456" source="0a2c1c32-5f9f-406d-bd1e-d086c157f402" target="sink"/>
-      <arc id="1551616061232" source="p_7" target="8f990184-a5c9-49dc-bf71-646b0b9810fd"/>
-      <arc id="1551616053168" source="41122339-aa9b-4a68-9298-389394aef8fb" target="sink"/>
-      <arc id="1551616057536" source="p_11" target="c3c20198-a67a-4d95-8d1c-53efe0bb6919"/>
-      <arc id="1551616061376" source="c3c20198-a67a-4d95-8d1c-53efe0bb6919" target="p_12"/>
-      <arc id="1551616063440" source="p_6" target="skip_1"/>
-      <arc id="1551616053072" source="skip_1" target="p_7"/>
-      <arc id="1551616064208" source="p_6" target="tauSplit_3"/>
-      <arc id="1551616049232" source="tauSplit_3" target="p_9"/>
-      <arc id="1551616058448" source="p_12" target="tauJoin_4"/>
-      <arc id="1551616063584" source="p_5" target="765a58c5-316d-44ec-95e4-841f4e85bcf8"/>
-      <arc id="1551616062048" source="765a58c5-316d-44ec-95e4-841f4e85bcf8" target="sink"/>
-      <arc id="1551616052064" source="tauSplit_3" target="p_11"/>
-      <arc id="1551616058976" source="skip_7" target="p_13"/>
-      <arc id="1551616065120" source="b28b0d32-dc23-4411-9973-0fc15ab2e2a7" target="p_7"/>
-      <arc id="1551616063968" source="p_7" target="41122339-aa9b-4a68-9298-389394aef8fb"/>
-      <arc id="1551616064880" source="skip_5" target="p_10"/>
-      <arc id="1551616064112" source="p_8" target="skip_7"/>
+      <transition id="72971dfb-5ddb-43aa-9720-7a31faaf078a">
+        <name>
+          <text>Enregistrement accueil</text>
+        </name>
+      </transition>
+      <transition id="tauSplit_3">
+        <name>
+          <text>tauSplit_3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f0098954-4e9e-4cc8-9aa4-2b530e27cc23"/>
+      </transition>
+      <transition id="874bac1e-34ff-4732-a11f-47c3f93307d8">
+        <name>
+          <text>Sortie domicile</text>
+        </name>
+      </transition>
+      <transition id="tauJoin_4">
+        <name>
+          <text>tauJoin_4</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="69383f01-9822-4858-95b5-8bc80e995aeb"/>
+      </transition>
+      <transition id="a8479fda-bb06-4ee1-8624-8b5a0708740a">
+        <name>
+          <text>Biologie</text>
+        </name>
+      </transition>
+      <transition id="skip_6">
+        <name>
+          <text>skip_6</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1f71bfde-289e-484c-875e-1302a35eb19c"/>
+      </transition>
+      <transition id="07732c2b-0188-4aa2-90a1-85ec7adb1e4f">
+        <name>
+          <text>Consultation médicale</text>
+        </name>
+      </transition>
+      <transition id="skip_5">
+        <name>
+          <text>skip_5</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9006ba13-073e-4d83-9f5f-75b72f1d19ce"/>
+      </transition>
+      <arc id="2019800192000" source="p_3" target="37771171-7f47-4312-9c38-d3974f734024"/>
+      <arc id="2019799413248" source="p_6" target="skip_2"/>
+      <arc id="2019799402880" source="p_9" target="skip_5"/>
+      <arc id="2019799407488" source="p_9" target="a8479fda-bb06-4ee1-8624-8b5a0708740a"/>
+      <arc id="2019800192528" source="3e2c7de0-3b02-4707-bd26-4b724ede5b38" target="p_5"/>
+      <arc id="2019799410320" source="p_6" target="skip_1"/>
+      <arc id="2019799404944" source="skip_2" target="p_8"/>
+      <arc id="2019799401872" source="p_11" target="b2bb2258-ce89-420a-9d9b-396f51ae2cc9"/>
+      <arc id="2019799406480" source="p_7" target="ab4ae799-9cdb-4753-8c95-43d0a57fbe03"/>
+      <arc id="2019800191904" source="e89ff736-3df8-45a3-8b31-ec685cfeae5f" target="sink"/>
+      <arc id="2019799406240" source="p_5" target="07732c2b-0188-4aa2-90a1-85ec7adb1e4f"/>
+      <arc id="2019799404320" source="skip_5" target="p_10"/>
+      <arc id="2019799408928" source="p_11" target="skip_6"/>
+      <arc id="2019799410464" source="ab4ae799-9cdb-4753-8c95-43d0a57fbe03" target="sink"/>
+      <arc id="2019799406624" source="p_7" target="874bac1e-34ff-4732-a11f-47c3f93307d8"/>
+      <arc id="2019799404080" source="p_8" target="skip_7"/>
+      <arc id="2019800199872" source="p_4" target="3e2c7de0-3b02-4707-bd26-4b724ede5b38"/>
+      <arc id="2019799412288" source="07732c2b-0188-4aa2-90a1-85ec7adb1e4f" target="p_6"/>
+      <arc id="2019799407680" source="p_6" target="tauSplit_3"/>
+      <arc id="2019799401152" source="skip_6" target="p_12"/>
+      <arc id="2019799408832" source="b2bb2258-ce89-420a-9d9b-396f51ae2cc9" target="p_12"/>
+      <arc id="2019799405376" source="skip_7" target="p_13"/>
+      <arc id="2019799410368" source="f5cf1429-ad78-43c4-95db-5d13ef04bda8" target="p_13"/>
+      <arc id="2019799403456" source="874bac1e-34ff-4732-a11f-47c3f93307d8" target="sink"/>
+      <arc id="2019799410128" source="tauSplit_3" target="p_9"/>
+      <arc id="2019799412048" source="p_10" target="tauJoin_4"/>
+      <arc id="2019799413200" source="tauSplit_3" target="p_11"/>
+      <arc id="2019799410512" source="p_12" target="tauJoin_4"/>
+      <arc id="2019799404752" source="p_8" target="f5cf1429-ad78-43c4-95db-5d13ef04bda8"/>
+      <arc id="2019799411664" source="p_7" target="2fe10dbd-dab4-43d4-a4cf-71437bf32b53"/>
+      <arc id="2019800195552" source="source" target="72971dfb-5ddb-43aa-9720-7a31faaf078a"/>
+      <arc id="2019800189792" source="37771171-7f47-4312-9c38-d3974f734024" target="p_4"/>
+      <arc id="2019799402592" source="49f6131a-8030-448c-b66d-eb9d12b38944" target="p_7"/>
+      <arc id="2019800190704" source="72971dfb-5ddb-43aa-9720-7a31faaf078a" target="p_3"/>
+      <arc id="2019800189168" source="p_5" target="e89ff736-3df8-45a3-8b31-ec685cfeae5f"/>
+      <arc id="2019799411952" source="skip_1" target="p_7"/>
+      <arc id="2019799407344" source="tauJoin_4" target="p_8"/>
+      <arc id="2019799402352" source="a8479fda-bb06-4ee1-8624-8b5a0708740a" target="p_10"/>
+      <arc id="2019799416176" source="p_13" target="49f6131a-8030-448c-b66d-eb9d12b38944"/>
+      <arc id="2019799409264" source="2fe10dbd-dab4-43d4-a4cf-71437bf32b53" target="sink"/>
     </page>
     <finalmarkings>
       <marking>

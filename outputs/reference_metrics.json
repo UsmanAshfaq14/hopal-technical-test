@@ -8,11 +8,11 @@
   "tbr_fitness": 1.0,
   "tbr_precision": 0.9431,
   "time_s": {
-    "fitness": 0.22,
-    "precision": 0.57,
-    "tbr_fitness": 0.14,
-    "tbr_precision": 0.47,
-    "discovery": 0.03
+    "fitness": 0.26,
+    "precision": 0.56,
+    "tbr_fitness": 0.13,
+    "tbr_precision": 0.44,
+    "discovery": 0.02
   },
   "size": {
     "places": 13,

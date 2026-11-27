@@ -1,0 +1,58 @@
+{
+  "type": "partial_order",
+  "nodes": {
+    "accueil": {"type": "activity", "label": "Enregistrement accueil"},
+    "tri": {"type": "activity", "label": "Tri IAO"},
+    "box": {"type": "activity", "label": "Attente box"},
+    "after_box": {
+      "type": "xor",
+      "children": [
+        {"type": "activity", "label": "Départ sans avis"},
+        {
+          "type": "partial_order",
+          "nodes": {
+            "consult": {"type": "activity", "label": "Consultation médicale"},
+            "workup": {
+              "type": "xor",
+              "children": [
+                {"type": "silent"},
+                {
+                  "type": "partial_order",
+                  "nodes": {
+                    "exams": {
+                      "type": "xor",
+                      "children": [
+                        {"type": "silent"},
+                        {
+                          "type": "partial_order",
+                          "nodes": {
+                            "bio": {"type": "xor", "children": [{"type": "silent"}, {"type": "activity", "label": "Biologie"}]},
+                            "img": {"type": "xor", "children": [{"type": "silent"}, {"type": "activity", "label": "Imagerie"}]}
+                          },
+                          "order": []
+                        }
+                      ]
+                    },
+                    "avis": {"type": "xor", "children": [{"type": "silent"}, {"type": "activity", "label": "Avis spécialiste"}]},
+                    "reeval": {"type": "activity", "label": "Réévaluation médicale"}
+                  },
+                  "order": [["exams", "avis"], ["avis", "reeval"]]
+                }
+              ]
+            },
+            "outcome": {
+              "type": "xor",
+              "children": [
+                {"type": "activity", "label": "Hospitalisation"},
+                {"type": "activity", "label": "Transfert autre établissement"},
+                {"type": "activity", "label": "Sortie domicile"}
+              ]
+            }
+          },
+          "order": [["consult", "workup"], ["workup", "outcome"]]
+        }
+      ]
+    }
+  },
+  "order": [["accueil", "tri"], ["tri", "box"], ["box", "after_box"]]
+}

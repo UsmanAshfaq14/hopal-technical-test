@@ -1,0 +1,13 @@
+{
+  "type": "partial_order",
+  "nodes": {
+    "a": {"type": "activity", "label": "Enregistrement accueil"},
+    "b": {"type": "activity", "label": "Tri IAO"},
+    "c": {"type": "activity", "label": "Attente box"},
+    "d": {"type": "activity", "label": "Consultation médicale"},
+    "e": {"type": "activity", "label": "Biologie"},
+    "f": {"type": "activity", "label": "Réévaluation médicale"},
+    "g": {"type": "activity", "label": "Sortie domicile"}
+  },
+  "order": [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["e", "f"], ["f", "g"]]
+}

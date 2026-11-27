@@ -1,0 +1,9 @@
+model,model_id,family,size,run,status,n_calls,n_fix_iterations,first_reply_valid,total_errors,errors_parse,errors_schema,errors_unknown_activity,errors_order,finish_reasons,api_retries,latency_s,total_tokens,fitness,pct_fitting_traces,precision,f1,tbr_fitness,tbr_precision,n_missing_activities,missing_activities,n_duplicate_labels,duplicate_labels,alignment_time_s,places,transitions,visible_transitions,silent_transitions,arcs
+Gemini 3.6 Flash,gemini-3.6-flash,Google Gemini,not disclosed,1.0,success,1.0,0.0,True,0.0,0.0,0.0,0.0,0.0,stop,0.0,25.84,9101.0,0.9999,100.0,0.9431,0.9707,1.0,0.9431,0.0,,0.0,,0.5700000000000001,16,21,12,9,44
+gpt-oss-120b,openai/gpt-oss-120b,OpenAI gpt-oss,"117B total, 5.1B active (MoE)",1.0,success,1.0,0.0,True,0.0,0.0,0.0,0.0,0.0,stop,0.0,6.05,5551.0,0.9849,82.3,0.94,0.9619,0.9772,0.94,0.0,,3.0,"Hospitalisation, Sortie domicile, Transfert autre établissement",0.55,16,24,15,9,48
+gpt-oss-20b,openai/gpt-oss-20b,OpenAI gpt-oss,"21B total, 3.6B active (MoE)",1.0,success,1.0,0.0,True,0.0,0.0,0.0,0.0,0.0,stop,0.0,12.4,14045.0,1.0,100.0,0.9341,0.9659,0.9855,0.9341,0.0,,3.0,"Hospitalisation, Sortie domicile, Transfert autre établissement",0.6,18,24,15,9,52
+Qwen3.8-27B,qwen/qwen3.8-27b,Alibaba Qwen,27B,1.0,success,2.0,1.0,False,1.0,0.0,1.0,0.0,0.0,"stop,stop",0.0,2.74,7842.0,0.8396,10.77,0.9838,0.906,0.8662,0.9838,0.0,,0.0,,0.5700000000000001,14,14,12,2,32
+baseline: reference_powl,,,,,baseline,,,,,,,,,,,,,0.9999,100.0,0.9431,0.9707,1.0,0.9431,0.0,,0.0,,0.6,18,24,12,12,50
+baseline: flower,,,,,baseline,,,,,,,,,,,,,0.9998,100.0,0.1914,0.3213,1.0,0.1914,0.0,,0.0,,0.62,5,16,12,4,32
+baseline: top_variant,,,,,baseline,,,,,,,,,,,,,0.8466,17.92,1.0,0.9169,0.8957,0.9896,5.0,"Avis spécialiste, Départ sans avis, Hospitalisation, Imagerie, Transfert autre établissement",0.0,,0.66,8,7,7,0,14
+Inductive Miner (reference),,,,,baseline,,,,,,,,,,,,,1.0,100.0,0.9431,0.9707,1.0,0.9431,,,,,,13,19,12,7,40

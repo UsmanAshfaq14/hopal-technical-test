@@ -1,0 +1,21 @@
+{
+  "type": "loop",
+  "do": {"type": "silent"},
+  "redo": {
+    "type": "xor",
+    "children": [
+      {"type": "activity", "label": "Enregistrement accueil"},
+      {"type": "activity", "label": "Tri IAO"},
+      {"type": "activity", "label": "Attente box"},
+      {"type": "activity", "label": "Consultation médicale"},
+      {"type": "activity", "label": "Biologie"},
+      {"type": "activity", "label": "Imagerie"},
+      {"type": "activity", "label": "Avis spécialiste"},
+      {"type": "activity", "label": "Réévaluation médicale"},
+      {"type": "activity", "label": "Sortie domicile"},
+      {"type": "activity", "label": "Hospitalisation"},
+      {"type": "activity", "label": "Transfert autre établissement"},
+      {"type": "activity", "label": "Départ sans avis"}
+    ]
+  }
+}
