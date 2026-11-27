@@ -13,10 +13,10 @@ PROVIDERS = {
     "mock": {"base_url": None, "api_key_env": None},
 }
 
-# Gemini: newest flash model that answered reliably on the free tier. 3.8 and 3.7 failed
-# 2 of 4 test calls each (timeouts and 503 errors, 74-89 s when they did answer).
+# Gemini: 3.8 and 3.7 flash were unreliable on the free tier (2 of 4 test calls failed
+# with timeouts or 503 errors), 3.5 flash answers reliably.
 MODELS = {
-    "Gemini 3.6 Flash": {"provider": "gemini", "model_id": "gemini-3.6-flash",
+    "Gemini 3.5 Flash": {"provider": "gemini", "model_id": "gemini-3.5-flash",
                          "family": "Google Gemini", "size": "not disclosed"},
     "gpt-oss-120b": {"provider": "groq", "model_id": "openai/gpt-oss-120b",
                      "family": "OpenAI gpt-oss", "size": "117B total, 5.1B active (MoE)"},
@@ -26,7 +26,7 @@ MODELS = {
                     "family": "Alibaba Qwen", "size": "27B"},
     "mock": {"provider": "mock", "model_id": "mock", "family": "test", "size": "-"},
 }
-CORE_MODELS = ["Gemini 3.6 Flash", "gpt-oss-120b", "gpt-oss-20b", "Qwen3.8-27B"]
+CORE_MODELS = ["Gemini 3.5 Flash", "gpt-oss-120b", "gpt-oss-20b", "Qwen3.8-27B"]
 
 # same settings for every model; reasoning effort stays at the provider default
 TEMPERATURE = 1.0
