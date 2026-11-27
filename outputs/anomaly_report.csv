@@ -1,0 +1,12 @@
+anomaly,detection_rule,rows_affected_raw,cases_affected,treatment,rows_removed,reason
+trailing space in sejour_id,id != id.strip(),40,40,correct,0,"same stay written two ways; strip() merges 2,040 IDs into 2,000"
+activity label variants,label in ACTIVITY_MAP,471,411,correct,0,case/spelling/synonym variants of the 12 canonical activities
+test events,activite == TEST_SYSTEME and ressource == ADMIN_SIH,13,12,delete,13,"system test rows, not patient events"
+day-first timestamp format,matches %d/%m/%Y %H:%M,414,369,correct,0,unambiguous second format (minute precision); parsed explicitly
+exact duplicate rows,identical raw row (patient events),262,250,delete,262,same event recorded twice
+near-duplicate rows,"same (case, activity, timestamp), rows differ",8,,delete,8,same event; the most complete row is kept
+missing timestamp,horodatage empty,206,198,delete,1405,whole case dropped: event order cannot be known
+RADIO_2 clock offset,RADIO_2 event inside RADIO2_WINDOW,35,35,correct,0,clock ~60 min late; shifted back by RADIO2_SHIFT
+missing resource (deterministic),activity has a single known resource,106,104,correct,0,only one resource ever performs this activity
+missing resource (unknown),activity has several resources,171,163,keep,0,filled with INCONNU; not needed for control-flow discovery
+missing ccmu,ccmu empty,135,129,correct,0,ccmu is constant within a case; copied from the case

@@ -1,0 +1,12 @@
+step,rows,cases,rows_modified
+raw,13845,2040,0
+strip_case_ids,13845,2000,40
+normalise_activities,13845,2000,471
+remove_test_events,13832,2000,0
+parse_timestamps,13832,2000,414
+remove_duplicates,13562,2000,0
+drop_cases_with_missing_timestamp,12157,1802,0
+fix_radio2_clock,12157,1802,30
+impute_resources,12157,1802,244
+fill_ccmu,12157,1802,114
+to_pm4py_format,12157,1802,0
