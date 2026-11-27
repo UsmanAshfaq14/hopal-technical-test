@@ -83,7 +83,66 @@
     "violating_cases_after": 0,
     "after_end_before": 14,
     "imaging_after_reeval_before": 20,
+    "exam_before_consult_before": 0,
+    "exam_before_consult_after": 0,
     "all_violations_involve_radio2_window": true,
+    "violating_imaging_span": [
+      "2026-01-20 02:28:31",
+      "2026-01-22 20:37:17"
+    ],
+    "violating_imaging_resources": {
+      "RADIO_2": 20
+    },
+    "sensitivity": [
+      {
+        "day": "2026-01-07",
+        "radio2_events": 7,
+        "exam_before_consult": 3,
+        "any_violation": 23
+      },
+      {
+        "day": "2026-01-15",
+        "radio2_events": 7,
+        "exam_before_consult": 1,
+        "any_violation": 21
+      },
+      {
+        "day": "2026-01-19",
+        "radio2_events": 9,
+        "exam_before_consult": 2,
+        "any_violation": 22
+      },
+      {
+        "day": "2026-01-23",
+        "radio2_events": 6,
+        "exam_before_consult": 2,
+        "any_violation": 22
+      },
+      {
+        "day": "2026-01-27",
+        "radio2_events": 10,
+        "exam_before_consult": 4,
+        "any_violation": 24
+      },
+      {
+        "day": "2026-01-20",
+        "radio2_events": 13,
+        "exam_before_consult": 0,
+        "any_violation": 10
+      },
+      {
+        "day": "2026-01-21",
+        "radio2_events": 10,
+        "exam_before_consult": 0,
+        "any_violation": 13
+      },
+      {
+        "day": "2026-01-22",
+        "radio2_events": 7,
+        "exam_before_consult": 0,
+        "any_violation": 17
+      }
+    ],
     "suspicious_edges_before": {
       "Sortie domicile -> Imagerie": 14,
       "Réévaluation médicale -> Imagerie": 6,
@@ -146,6 +205,58 @@
         },
         "p_value": 0.04034377278225832
       }
+    },
+    "missing_profile": {
+      "event_missing_rate": 0.015,
+      "missing_rate_by_activity": {
+        "Attente box": 0.016,
+        "Avis spécialiste": 0.0118,
+        "Biologie": 0.0172,
+        "Consultation médicale": 0.0165,
+        "Départ sans avis": 0.0081,
+        "Enregistrement accueil": 0.014,
+        "Hospitalisation": 0.0116,
+        "Imagerie": 0.0133,
+        "Réévaluation médicale": 0.0121,
+        "Sortie domicile": 0.0166,
+        "Transfert autre établissement": 0.0159,
+        "Tri IAO": 0.016
+      },
+      "drop_rate_by_trace_length": [
+        {
+          "n": 4,
+          "cases": 123,
+          "observed": 0.041,
+          "expected": 0.059
+        },
+        {
+          "n": 5,
+          "cases": 392,
+          "observed": 0.069,
+          "expected": 0.073
+        },
+        {
+          "n": 7,
+          "cases": 859,
+          "observed": 0.106,
+          "expected": 0.1
+        },
+        {
+          "n": 8,
+          "cases": 537,
+          "observed": 0.115,
+          "expected": 0.114
+        },
+        {
+          "n": 9,
+          "cases": 89,
+          "observed": 0.146,
+          "expected": 0.127
+        }
+      ],
+      "bonferroni_threshold": 0.025,
+      "hospitalisation_share_all": 0.303,
+      "hospitalisation_share_kept": 0.2958
     }
   },
   "resource_imputation": {

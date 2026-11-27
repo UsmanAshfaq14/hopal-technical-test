@@ -1,3 +1,2 @@
-# Keep the raw data byte-identical on every OS (no LF/CRLF conversion),
-# so its SHA-256 always matches the one recorded in the README.
+# keep the raw data byte-identical so its SHA-256 matches the README
 data/*.csv -text

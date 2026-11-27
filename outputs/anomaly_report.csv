@@ -9,4 +9,4 @@ missing timestamp,horodatage empty,206,198,delete,1405,whole case dropped: event
 RADIO_2 clock offset,RADIO_2 event inside RADIO2_WINDOW,35,35,correct,0,clock ~60 min late; shifted back by RADIO2_SHIFT
 missing resource (deterministic),activity has a single known resource,106,104,correct,0,only one resource ever performs this activity
 missing resource (unknown),activity has several resources,171,163,keep,0,filled with INCONNU; not needed for control-flow discovery
-missing ccmu,ccmu empty,135,129,correct,0,ccmu is constant within a case; copied from the case
+missing ccmu,"ccmu empty, patient rows (the 13 TEST rows also lack ccmu)",135,129,correct,0,ccmu is constant within a case; copied from the case

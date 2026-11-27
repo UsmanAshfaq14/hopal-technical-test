@@ -1,11 +1,6 @@
-"""Task 1: turn the raw emergency-department journal into a clean pm4py event log.
+"""Task 1: clean the raw ED journal into a pm4py event log.
 
-An *event log* is a table of events; each event belongs to a *case* (one patient
-stay), has an *activity* (what happened) and a *timestamp* (when). Ordering a
-case's events by time gives its *trace*. Every step below is one small function
-returning (new_df, info_dict) so that each anomaly's effect can be counted.
-
-Run:  .\\.venv\\Scripts\\python.exe -m src.cleaning
+Run with: .venv\\Scripts\\python.exe -m src.cleaning
 """
 import json
 from pathlib import Path
@@ -17,12 +12,11 @@ from scipy.stats import chi2_contingency
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_PATH = PROJECT_ROOT / "data" / "urgences_journal.csv"
 OUT_DIR = PROJECT_ROOT / "outputs"
+CLEAN_LOG_PATH = OUT_DIR / "cleaned_log.csv"
 
-# Raw column names (French, as in the file).
 CASE, ACT, TS, RES, CCMU = "sejour_id", "activite", "horodatage", "ressource", "ccmu"
-KEY = [CASE, ACT, TS]  # an event is identified by its case, activity and time
+KEY = [CASE, ACT, TS]
 
-# Spelling variants -> canonical label. Labels stay in French: they are data.
 ACTIVITY_MAP = {
     "Tri IAO ": "Tri IAO", "tri iao": "Tri IAO", "TRI_IAO": "Tri IAO", "Triage": "Tri IAO",
     "Consult. médicale": "Consultation médicale", "Consultation medicale": "Consultation médicale",
@@ -30,20 +24,23 @@ ACTIVITY_MAP = {
     "Bio": "Biologie", "Prélèvement biologie": "Biologie",
 }
 START_ACTIVITY = "Enregistrement accueil"
+EXAM_ACTIVITIES = ["Imagerie", "Biologie", "Avis spécialiste"]
 END_ACTIVITIES = ["Sortie domicile", "Hospitalisation", "Transfert autre établissement", "Départ sans avis"]
 CANONICAL_ACTIVITIES = {
     START_ACTIVITY, "Tri IAO", "Attente box", "Consultation médicale", "Biologie", "Imagerie",
     "Avis spécialiste", "Réévaluation médicale", *END_ACTIVITIES,
 }
 TEST_ACTIVITY, TEST_RESOURCE = "TEST_SYSTEME", "ADMIN_SIH"
-TS_FORMATS = ["%Y-%m-%d %H:%M:%S", "%d/%m/%Y %H:%M"]  # the only two formats in the file
+TS_FORMATS = ["%Y-%m-%d %H:%M:%S", "%d/%m/%Y %H:%M"]
 
-# RADIO_2 clock fault. Window and shift come from the evidence printed by
-# radiology_delay_by_day() / estimate_radio2_offset(): RADIO_2's Consultation->Imagerie
-# delay jumps by about one hour on these days only, while RADIO_1 stays flat.
+# RADIO_2 clock is about 60 min late on these days (see radiology_delay_by_day and
+# estimate_radio2_offset). RADIO_1 is fine.
 RADIO2_RESOURCE = "RADIO_2"
 RADIO2_WINDOW = (pd.Timestamp("2026-01-20 00:00"), pd.Timestamp("2026-01-23 00:00"))
 RADIO2_SHIFT = pd.Timedelta(minutes=60)
+# high-median days outside the window, then the window days for comparison
+SENSITIVITY_DAYS = ["2026-01-07", "2026-01-15", "2026-01-19", "2026-01-23", "2026-01-27",
+                    "2026-01-20", "2026-01-21", "2026-01-22"]
 
 UNKNOWN_RESOURCE = "INCONNU"
 PM4PY_COLUMNS = {CASE: "case:concept:name", ACT: "concept:name", TS: "time:timestamp",
@@ -51,12 +48,12 @@ PM4PY_COLUMNS = {CASE: "case:concept:name", ACT: "concept:name", TS: "time:times
 
 
 def load_raw(path=RAW_PATH):
-    """Read everything as text so nothing is silently converted, then mark empty cells as NA."""
     raw = pd.read_csv(path, sep=";", dtype=str, keep_default_na=False, encoding="utf-8")
     return raw.replace("", pd.NA)
 
 
-# ---------------------------------------------------------------- pipeline steps
+# Each step returns (df, info) so the effect of every anomaly can be counted.
+
 def strip_case_ids(df):
     stripped = df[CASE].str.strip()
     modified = int((stripped != df[CASE]).sum())
@@ -77,7 +74,6 @@ def remove_test_events(df):
 
 
 def parse_timestamps(df):
-    """Parse each known format explicitly; anything else is an error, never a guess."""
     fmt1 = pd.to_datetime(df[TS], format=TS_FORMATS[0], errors="coerce")
     fmt2 = pd.to_datetime(df[TS], format=TS_FORMATS[1], errors="coerce")
     unparsed = df[TS].notna() & fmt1.isna() & fmt2.isna()
@@ -89,13 +85,13 @@ def parse_timestamps(df):
 
 
 def remove_duplicates(df, raw_df):
-    """Keep the most complete row of each (case, activity, timestamp) group."""
+    # keep the most complete row of each (case, activity, timestamp) group
     completeness = df[[RES, CCMU]].notna().sum(axis=1)
     ordered = df.loc[completeness.sort_values(ascending=False, kind="stable").index]
     is_dup = ordered.duplicated(KEY, keep="first")
-    # Two rows with the same key but different non-missing values would be a conflict, not a duplicate.
+    # groups whose rows disagree on a non-missing value (should be 0)
     conflicts = int((ordered.groupby(KEY, dropna=False)[[RES, CCMU]].nunique() > 1).any(axis=1).sum())
-    exact = int(raw_df.loc[df.index].duplicated().sum())  # identical rows in the raw file
+    exact = int(raw_df.loc[df.index].duplicated().sum())
     removed = int(is_dup.sum())
     info = {"rows_removed": removed, "exact_raw_duplicates": exact,
             "near_duplicates": removed - exact, "conflicting_groups": conflicts}
@@ -103,21 +99,38 @@ def remove_duplicates(df, raw_df):
 
 
 def drop_cases_with_missing_timestamp(df):
-    """Drop whole cases: dropping single events would fake incomplete traces."""
+    # drop the whole case, dropping only the event would leave an incomplete trace
     missing = df[df[TS].isna()]
     bad_cases = set(missing[CASE])
     info = {"rows_removed": int(df[CASE].isin(bad_cases).sum()), "cases_removed": len(bad_cases),
             "events_without_timestamp": len(missing),
             "missing_start_event": int((missing[ACT] == START_ACTIVITY).sum()),
             "missing_end_event": int(missing[ACT].isin(END_ACTIVITIES).sum()),
-            "bias_check": dropped_vs_kept_bias(df, bad_cases)}
+            "bias_check": dropped_vs_kept_bias(df, bad_cases),
+            "missing_profile": missing_timestamp_profile(df, bad_cases)}
     return df[~df[CASE].isin(bad_cases)], info
 
 
+def missing_timestamp_profile(df, bad_cases):
+    # if events go missing at random with rate p, a trace of n events is dropped with prob 1-(1-p)^n
+    p = df[TS].isna().mean()
+    by_activity = df.groupby(ACT)[TS].apply(lambda s: s.isna().mean())
+    per_case = df.groupby(CASE).agg(n=(ACT, "size"), hosp=(ACT, lambda a: "Hospitalisation" in set(a)))
+    per_case["dropped"] = per_case.index.isin(bad_cases)
+    by_length = per_case.groupby("n")["dropped"].agg(cases="size", observed="mean")
+    by_length["expected"] = 1 - (1 - p) ** by_length.index
+    kept = per_case[~per_case["dropped"]]
+    return {"event_missing_rate": round(float(p), 4),
+            "missing_rate_by_activity": by_activity.round(4).to_dict(),
+            "drop_rate_by_trace_length": by_length.round(3).reset_index().to_dict("records"),
+            "bonferroni_threshold": 0.05 / 2,  # 2 tests: ccmu and end activity
+            "hospitalisation_share_all": round(float(per_case["hosp"].mean()), 4),
+            "hospitalisation_share_kept": round(float(kept["hosp"].mean()), 4)}
+
+
 def dropped_vs_kept_bias(df, bad_cases):
-    """Are the dropped cases different (severity, outcome)? Chi-square test of independence."""
     per_case = df.groupby(CASE).agg(
-        ccmu=(CCMU, "first"),  # "first" skips NA
+        ccmu=(CCMU, "first"),  # first() skips NA
         end=(ACT, lambda a: next((x for x in a if x in END_ACTIVITIES), "none")))
     per_case["group"] = per_case.index.isin(bad_cases)
     per_case["group"] = per_case["group"].map({True: "dropped", False: "kept"})
@@ -138,7 +151,7 @@ def fix_radio2_clock(df):
 
 
 def impute_resources(df):
-    """Fill a missing resource only when the activity is always done by the same resource."""
+    # only activities that are always done by one resource get a real value
     mapping = single_resource_activities(df)
     deterministic = df[RES].isna() & df[ACT].isin(mapping)
     unknown = df[RES].isna() & ~df[ACT].isin(mapping)
@@ -154,7 +167,7 @@ def single_resource_activities(df):
 
 
 def fill_ccmu(df):
-    """CCMU (triage severity, 1-5) is a case attribute: copy it to the rows where it is missing."""
+    # ccmu is a case attribute, copy it from the other rows of the case
     per_case = df.groupby(CASE)[CCMU].nunique()
     assert (per_case > 1).sum() == 0, "ccmu varies within a case"
     assert (per_case == 0).sum() == 0, "a case has no ccmu at all"
@@ -169,12 +182,7 @@ def to_pm4py_format(df):
 
 
 def clean_log(raw_df, fix_radio2=True):
-    """Run all steps in order.
-
-    Returns the clean log, a dict {step name: info}, the waterfall table, and the log
-    as it was just before the RADIO_2 fix (needed to show the evidence for that fix).
-    fix_radio2=False runs the same pipeline without the fix, to compare statistics.
-    """
+    """Returns (log, infos per step, waterfall, log just before the RADIO_2 fix)."""
     steps = [("strip_case_ids", strip_case_ids),
              ("normalise_activities", normalise_activities),
              ("remove_test_events", remove_test_events),
@@ -199,30 +207,48 @@ def clean_log(raw_df, fix_radio2=True):
     return df, infos, pd.DataFrame(waterfall), (before_fix if fix_radio2 else None)
 
 
-# ---------------------------------------------------------------- diagnostics
 def order_violations(df, case=CASE, act=ACT, ts=TS):
-    """Cases where (i) an event follows an end activity, or (ii) Imagerie follows Réévaluation."""
+    # (i) event after the end activity, (ii) Imagerie after Réévaluation,
+    # (iii) exam before the consultation (catches a shift applied where it shouldn't be)
     df = df.sort_values([case, ts], kind="stable")
     position = df.groupby(case).cumcount()
     last_position = df.groupby(case)[act].transform("size") - 1
-    after_end = df[df[act].isin(END_ACTIVITIES) & (position < last_position)][case]
+    after_end = set(df[df[act].isin(END_ACTIVITIES) & (position < last_position)][case])
     first_reeval = df[df[act] == "Réévaluation médicale"].groupby(case)[ts].min()
     last_imaging = df[df[act] == "Imagerie"].groupby(case)[ts].max()
     both = first_reeval.index.intersection(last_imaging.index)
-    imaging_late = both[last_imaging[both] > first_reeval[both]]
-    return {"after_end": set(after_end), "imaging_after_reeval": set(imaging_late),
-            "any": set(after_end) | set(imaging_late)}
+    imaging_late = set(both[last_imaging[both] > first_reeval[both]])
+    first_consult = df[df[act] == "Consultation médicale"].groupby(case)[ts].min()
+    first_exam = df[df[act].isin(EXAM_ACTIVITIES)].groupby(case)[ts].min()
+    both = first_consult.index.intersection(first_exam.index)
+    exam_early = set(both[first_exam[both] < first_consult[both]])
+    return {"after_end": after_end, "imaging_after_reeval": imaging_late,
+            "exam_before_consult": exam_early, "any": after_end | imaging_late | exam_early}
+
+
+def radio2_shift_sensitivity(before_fix, days):
+    # shift RADIO_2 on one day at a time and count the violations it creates
+    rows = []
+    for day in days:
+        day = pd.Timestamp(day)
+        on_day = ((before_fix[RES] == RADIO2_RESOURCE) & (before_fix[TS] >= day)
+                  & (before_fix[TS] < day + pd.Timedelta(days=1)))
+        shifted = before_fix.copy()
+        shifted.loc[on_day, TS] -= RADIO2_SHIFT
+        v = order_violations(shifted)
+        rows.append({"day": day.date(), "radio2_events": int(on_day.sum()),
+                     "exam_before_consult": len(v["exam_before_consult"]), "any_violation": len(v["any"])})
+    return pd.DataFrame(rows)
 
 
 def directly_follows(df, case=CASE, act=ACT, ts=TS):
-    """Directly-follows edges a->b (b is the next event after a in the same case), with counts."""
     df = df.sort_values([case, ts], kind="stable")
     nxt = df.groupby(case)[act].shift(-1)
     return pd.DataFrame({case: df[case], "a": df[act], "b": nxt}).dropna()
 
 
 def radiology_delay_by_day(df):
-    """Median delay (min) from the case's Consultation to each Imagerie, per day and resource."""
+    # median minutes from the consultation to each imaging exam, per day and workstation
     consult = df[df[ACT] == "Consultation médicale"].groupby(CASE)[TS].min()
     imaging = df[(df[ACT] == "Imagerie") & df[RES].notna()].copy()
     imaging["delay_min"] = (imaging[TS] - imaging[CASE].map(consult)).dt.total_seconds() / 60
@@ -231,7 +257,7 @@ def radiology_delay_by_day(df):
 
 
 def estimate_radio2_offset(df):
-    """Offset = RADIO_2 median delay inside the window minus outside; RADIO_1 as a control."""
+    # median delay inside the window minus outside, RADIO_1 as a control
     consult = df[df[ACT] == "Consultation médicale"].groupby(CASE)[TS].min()
     imaging = df[df[ACT] == "Imagerie"].copy()
     imaging["delay_min"] = (imaging[TS] - imaging[CASE].map(consult)).dt.total_seconds() / 60
@@ -245,7 +271,6 @@ def estimate_radio2_offset(df):
 
 
 def radio2_report(before_fix):
-    """Order violations before/after the fix and the Consultation->Réévaluation question."""
     after_fix = fix_radio2_clock(before_fix)[0]
     before = order_violations(before_fix)
     after = order_violations(after_fix)
@@ -257,11 +282,18 @@ def radio2_report(before_fix):
     df_after = directly_follows(after_fix)
     cr = df_after[(df_after["a"] == cr_edge[0]) & (df_after["b"] == cr_edge[1])]
     cr_cases = after_fix[after_fix[CASE].isin(cr[CASE])]
+    late_imaging = before_fix[before_fix[CASE].isin(before["imaging_after_reeval"])
+                              & (before_fix[ACT] == "Imagerie")]
     return {
         "violating_cases_before": len(before["any"]), "violating_cases_after": len(after["any"]),
         "after_end_before": len(before["after_end"]),
         "imaging_after_reeval_before": len(before["imaging_after_reeval"]),
+        "exam_before_consult_before": len(before["exam_before_consult"]),
+        "exam_before_consult_after": len(after["exam_before_consult"]),
         "all_violations_involve_radio2_window": before["any"] <= radio2_cases,
+        "violating_imaging_span": [str(late_imaging[TS].min()), str(late_imaging[TS].max())],
+        "violating_imaging_resources": late_imaging[RES].value_counts().to_dict(),
+        "sensitivity": radio2_shift_sensitivity(before_fix, SENSITIVITY_DAYS).to_dict("records"),
         "suspicious_edges_before": {f"{a} -> {b}": int(edges_before.get((a, b), 0)) for a, b in [
             ("Sortie domicile", "Imagerie"), ("Réévaluation médicale", "Imagerie"),
             ("Imagerie", "Hospitalisation")]},
@@ -272,7 +304,6 @@ def radio2_report(before_fix):
     }
 
 
-# ---------------------------------------------------------------- checks and statistics
 def validate_clean_log(log):
     case, act, ts = "case:concept:name", "concept:name", "time:timestamp"
     first = log.groupby(case)[act].first()
@@ -298,16 +329,17 @@ def describe_log(log):
         "variants": len(pm4py.get_variants(log, activity_key=act, case_id_key=case, timestamp_key=ts)),
         "events_per_case": {"min": int(per_case["n"].min()), "median": float(per_case["n"].median()),
                             "max": int(per_case["n"].max())},
-        "length_of_stay_h": {"median": round(los_h.median(), 2), "mean": round(los_h.mean(), 2),
-                             "q1": round(los_h.quantile(0.25), 2), "q3": round(los_h.quantile(0.75), 2),
-                             "max": round(los_h.max(), 2)},
-        "median_los_h_by_ccmu": {int(k): round(v, 2) for k, v in los_h.groupby(per_case["ccmu"]).median().items()},
+        "length_of_stay_h": {"median": round(float(los_h.median()), 2), "mean": round(float(los_h.mean()), 2),
+                             "q1": round(float(los_h.quantile(0.25)), 2), "q3": round(float(los_h.quantile(0.75)), 2),
+                             "max": round(float(los_h.max()), 2)},
+        "median_los_h_by_ccmu": {int(k): round(float(v), 2)
+                                 for k, v in los_h.groupby(per_case["ccmu"]).median().items()},
         "end_activities": per_case["outcome"].value_counts().to_dict(),
     }
 
 
 def build_anomaly_table(raw, infos, final_rows):
-    """One row per anomaly, counted on the raw file (after ID/label normalisation where needed)."""
+    # counts are on the raw file, after ID/label normalisation where the rule needs it
     norm = normalise_activities(strip_case_ids(raw)[0])[0]
     patient = norm[norm[ACT] != TEST_ACTIVITY]
     ts = parse_timestamps(patient)[0]
@@ -338,29 +370,26 @@ def build_anomaly_table(raw, infos, final_rows):
          "correct", 0, "only one resource ever performs this activity"),
         ("missing resource (unknown)", "activity has several resources", unk,
          "keep", 0, f"filled with {UNKNOWN_RESOURCE}; not needed for control-flow discovery"),
-        ("missing ccmu", "ccmu empty", patient[CCMU].isna(),
+        ("missing ccmu", "ccmu empty, patient rows (the 13 TEST rows also lack ccmu)", patient[CCMU].isna(),
          "correct", 0, "ccmu is constant within a case; copied from the case"),
     ]
     table = []
     for name, rule, mask, treatment, removed, reason in rows:
-        if mask is None:  # near-duplicates are only identifiable inside the pipeline
+        if mask is None:  # near-duplicates are only known inside the pipeline
             affected, cases = dup["near_duplicates"], None
         else:
-            # All masks share the raw row index; align them to count distinct (stripped) cases.
             affected = int(mask.sum())
             cases = int(norm.loc[mask.reindex(norm.index, fill_value=False), CASE].nunique())
         table.append({"anomaly": name, "detection_rule": rule, "rows_affected_raw": affected,
                       "cases_affected": cases, "treatment": treatment, "rows_removed": removed,
                       "reason": reason})
-    table = pd.DataFrame(table).astype({"cases_affected": "Int64"})  # Int64 allows a missing value
+    table = pd.DataFrame(table).astype({"cases_affected": "Int64"})
     reconciliation = {"raw_rows": len(raw), "rows_removed_total": int(table["rows_removed"].sum()),
                       "expected_final_rows": len(raw) - int(table["rows_removed"].sum()),
                       "actual_final_rows": final_rows}
     return table, reconciliation
 
 
-
-# ---------------------------------------------------------------- script entry point
 def main():
     pd.set_option("display.width", 200, "display.max_columns", 20, "display.max_colwidth", 60)
     raw = load_raw()
@@ -376,27 +405,41 @@ def main():
     print("\n== Reconciliation ==\n", reconciliation)
     print("\n== Duplicates ==\n", infos["remove_duplicates"])
     drop = infos["drop_cases_with_missing_timestamp"]
-    print("\n== Missing timestamps ==\n", {k: v for k, v in drop.items() if k != "bias_check"})
+    print("\n== Missing timestamps ==\n",
+          {k: v for k, v in drop.items() if k not in ("bias_check", "missing_profile")})
     for col, res in drop["bias_check"].items():
         print(f"bias check on {col}: p = {res['p_value']:.3f}\n", pd.DataFrame(res["crosstab"]))
+    print("missing-timestamp profile:\n", json.dumps(drop["missing_profile"], indent=1, ensure_ascii=False))
     print("\n== Resource imputation ==\n", infos["impute_resources"])
     print("\n== RADIO_2: median Consultation->Imagerie delay (min) per day ==\n",
           radiology_delay_by_day(before_fix).round(0).to_string())
-    print("\n== RADIO_2 report ==\n", json.dumps(radio2, indent=2, ensure_ascii=False))
+    print("\n== RADIO_2 report ==\n", json.dumps(radio2, indent=2, ensure_ascii=False, default=str))
     print("\n== Validation checks (all should be 0) ==\n", checks)
     print("\n== Statistics ==\n", json.dumps(stats, indent=2, ensure_ascii=False))
 
     OUT_DIR.mkdir(exist_ok=True)
-    log.to_csv(OUT_DIR / "cleaned_log.csv", index=False)
+    # "\n" line endings so the outputs are identical on every OS
+    log.to_csv(CLEAN_LOG_PATH, index=False, lineterminator="\n")
     pm4py.write_xes(log, str(OUT_DIR / "cleaned_log.xes"), case_id_key="case:concept:name")
-    anomalies.to_csv(OUT_DIR / "anomaly_report.csv", index=False)
-    waterfall.to_csv(OUT_DIR / "cleaning_steps.csv", index=False)
+    anomalies.to_csv(OUT_DIR / "anomaly_report.csv", index=False, lineterminator="\n")
+    waterfall.to_csv(OUT_DIR / "cleaning_steps.csv", index=False, lineterminator="\n")
     summary = {"reconciliation": reconciliation, "checks": checks, "statistics": stats,
                "radio2": radio2, "duplicates": infos["remove_duplicates"],
                "missing_timestamps": drop, "resource_imputation": infos["impute_resources"]}
-    with open(OUT_DIR / "log_stats.json", "w", encoding="utf-8") as f:
+    with open(OUT_DIR / "log_stats.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False, default=str)
     print(f"\nOutputs written to {OUT_DIR}")
+
+
+def load_clean_log():
+    # shared by the notebook, the app and the benchmark
+    if not CLEAN_LOG_PATH.exists():
+        main()
+    log = pd.read_csv(CLEAN_LOG_PATH, dtype={"case:concept:name": str, "concept:name": str,
+                                             "org:resource": str})
+    log["time:timestamp"] = pd.to_datetime(log["time:timestamp"], format="%Y-%m-%d %H:%M:%S")
+    log["case:ccmu"] = log["case:ccmu"].astype(int)
+    return log
 
 
 if __name__ == "__main__":

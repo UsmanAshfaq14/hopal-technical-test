@@ -1,11 +1,6 @@
-# Local environment and secrets: never committed
 .venv/
 .env
-
-# Python / Jupyter / IDE clutter
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .idea/
-
-# Note: outputs/ is deliberately tracked, it is part of the deliverable.

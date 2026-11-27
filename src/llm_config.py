@@ -1,14 +1,10 @@
-"""LLM provider settings.
-
-Both providers expose an OpenAI-compatible API, so a single client library
-(`openai`) works for both: only the base URL and the key change.
-Model IDs are added in M3, once chosen with scripts/check_llm_access.py.
-"""
+# Both providers have an OpenAI-compatible API, so the openai client works for both.
+# Model IDs are added in M3.
 
 PROVIDERS = {
     "gemini": {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "api_key_env": "GEMINI_API_KEY",  # name of the variable in .env, not the key itself
+        "api_key_env": "GEMINI_API_KEY",
     },
     "groq": {
         "base_url": "https://api.groq.com/openai/v1",
