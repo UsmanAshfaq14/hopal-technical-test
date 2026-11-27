@@ -1,0 +1,24 @@
+{
+  "algorithm": "Inductive Miner",
+  "noise_threshold": 0.0,
+  "fitness": 1.0,
+  "pct_fitting_traces": 100.0,
+  "precision": 0.9431,
+  "f1": 0.9707,
+  "tbr_fitness": 1.0,
+  "tbr_precision": 0.9431,
+  "time_s": {
+    "fitness": 0.22,
+    "precision": 0.57,
+    "tbr_fitness": 0.14,
+    "tbr_precision": 0.47,
+    "discovery": 0.03
+  },
+  "size": {
+    "places": 13,
+    "transitions": 19,
+    "visible_transitions": 12,
+    "silent_transitions": 7,
+    "arcs": 40
+  }
+}

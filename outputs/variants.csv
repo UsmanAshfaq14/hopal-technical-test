@@ -1,0 +1,32 @@
+variant,cases,%,cumulative %
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Réévaluation médicale → Sortie domicile,323,17.9,17.9
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Sortie domicile,237,13.2,31.1
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Réévaluation médicale → Hospitalisation,150,8.3,39.4
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Réévaluation médicale → Sortie domicile,138,7.7,47.1
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Hospitalisation,119,6.6,53.7
+Enregistrement accueil → Tri IAO → Attente box → Départ sans avis,118,6.5,60.2
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Biologie → Réévaluation médicale → Sortie domicile,97,5.4,65.6
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Imagerie → Réévaluation médicale → Sortie domicile,97,5.4,71.0
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Avis spécialiste → Réévaluation médicale → Sortie domicile,69,3.8,74.8
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Réévaluation médicale → Hospitalisation,66,3.7,78.5
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Biologie → Réévaluation médicale → Hospitalisation,63,3.5,82.0
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Imagerie → Réévaluation médicale → Hospitalisation,49,2.7,84.7
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Avis spécialiste → Réévaluation médicale → Sortie domicile,45,2.5,87.2
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Avis spécialiste → Réévaluation médicale → Sortie domicile,35,1.9,89.1
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Avis spécialiste → Réévaluation médicale → Hospitalisation,29,1.6,90.7
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Imagerie → Avis spécialiste → Réévaluation médicale → Sortie domicile,28,1.6,92.3
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Biologie → Avis spécialiste → Réévaluation médicale → Sortie domicile,24,1.3,93.6
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Avis spécialiste → Réévaluation médicale → Hospitalisation,20,1.1,94.7
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Réévaluation médicale → Transfert autre établissement,19,1.1,95.8
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Avis spécialiste → Réévaluation médicale → Hospitalisation,16,0.9,96.7
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Biologie → Avis spécialiste → Réévaluation médicale → Hospitalisation,12,0.7,97.4
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Transfert autre établissement,9,0.5,97.9
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Réévaluation médicale → Transfert autre établissement,9,0.5,98.4
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Imagerie → Avis spécialiste → Réévaluation médicale → Hospitalisation,9,0.5,98.9
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Imagerie → Réévaluation médicale → Transfert autre établissement,7,0.4,99.3
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Avis spécialiste → Réévaluation médicale → Transfert autre établissement,5,0.3,99.6
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Biologie → Réévaluation médicale → Transfert autre établissement,3,0.2,99.8
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Imagerie → Biologie → Avis spécialiste → Réévaluation médicale → Transfert autre établissement,2,0.1,99.9
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Avis spécialiste → Réévaluation médicale → Transfert autre établissement,2,0.1,100.0
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Imagerie → Avis spécialiste → Réévaluation médicale → Transfert autre établissement,1,0.1,100.1
+Enregistrement accueil → Tri IAO → Attente box → Consultation médicale → Biologie → Avis spécialiste → Réévaluation médicale → Transfert autre établissement,1,0.1,100.2

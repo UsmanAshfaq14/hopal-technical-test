@@ -1,0 +1,1 @@
+->( 'Enregistrement accueil', 'Tri IAO', 'Attente box', X( 'Départ sans avis', ->( 'Consultation médicale', X( tau, ->( X( tau, +( X( tau, 'Biologie' ), X( tau, 'Imagerie' ) ) ), X( tau, 'Avis spécialiste' ), 'Réévaluation médicale' ) ), X( 'Hospitalisation', 'Transfert autre établissement', 'Sortie domicile' ) ) ) )

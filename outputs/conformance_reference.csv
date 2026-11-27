@@ -1,0 +1,4 @@
+model,fitness,% fitting traces,precision,F1,TBR fitness,TBR precision,places,transitions,visible_transitions,silent_transitions,arcs,discovery s,alignments s
+IM 0.0 (reference),1.0,100.0,0.9431,0.9707,1.0,0.9431,13,19,12,7,40,0.02,0.71
+IMf 0.2,1.0,100.0,0.9431,0.9707,1.0,0.9431,13,18,12,6,38,0.03,0.76
+POWL miner,0.9999,100.0,0.9431,0.9707,1.0,0.9431,18,24,12,12,50,0.08,0.83
