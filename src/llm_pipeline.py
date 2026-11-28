@@ -154,8 +154,11 @@ def evaluate_record(record, log):
     attempts = record["attempts"]
     counts = Counter(e["category"] for a in attempts for e in a["errors"])
     tokens = [a["usage"].get("total_tokens") for a in attempts]
+    # a provider rejection after at least one (invalid) answer is a failure, not an outage
+    blocked = record["status"] == "api_failed" and bool(attempts)
     row = {"model": record["model_name"], "model_id": record["model_id"], "family": record["family"],
-           "size": record["size"], "run": record.get("run"), "status": record["status"],
+           "size": record["size"], "run": record.get("run"),
+           "status": "failed" if blocked else record["status"], "blocked_by_provider": blocked,
            "n_calls": len(attempts), "n_fix_iterations": max(len(attempts) - 1, 0),
            "first_reply_valid": bool(attempts) and not attempts[0]["errors"],
            "total_errors": sum(counts.values()),

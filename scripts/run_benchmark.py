@@ -67,7 +67,8 @@ def summarise(runs):
         ok = g[g["status"] == "success"]
         scored = g[g["status"] != "api_failed"]
         row = {"model": name, "runs": len(g), "api_failed": int((g["status"] == "api_failed").sum()),
-               "success_rate": round(len(ok) / len(scored), 3) if len(scored) else None}
+               "success_rate": round(len(ok) / len(scored), 3) if len(scored) else None,
+               "first_reply_valid_rate": round(scored["first_reply_valid"].mean(), 3) if len(scored) else None}
         for m in METRICS:
             s = ok[m] if m in ok else pd.Series(dtype=float)
             row.update({f"{m}_mean": s.mean(), f"{m}_sd": s.std(), f"{m}_median": s.median(),

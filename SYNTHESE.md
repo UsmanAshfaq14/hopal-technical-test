@@ -42,10 +42,15 @@ Analysis:
 
 Amendment, made before the results were analysed: on Groq's free tier, some gpt-oss-20b requests
 were rejected as too large for the 8,000 tokens-per-minute limit, apparently because the provider
-counted input plus max_tokens against it. Identical requests were accepted at other times. The
-rejections happened on the first request, before the model produced any output, so they say nothing
-about the model: these runs are excluded (kept in outputs/excluded_runs/gpt-oss-20b/) and were
-retried later with the same settings. Lowering max_tokens for this model only would have truncated
-its answers (it uses about 11,000 output tokens) and broken the identical setup. The first rejection
-crashed the benchmark before the failure was recorded, and that run was re-run. In total, X requests
-were rejected, and gpt-oss-20b ends with Y valid runs.
+counted input plus max_tokens against it. Identical requests were accepted at other times.
+Almost all rejections happened on the first request, before the model produced any output, so they
+say nothing about the model: these runs are excluded (kept in outputs/excluded_runs/gpt-oss-20b/)
+and were retried later with the same settings. One run (run 9) was different: its first two answers
+were invalid, and the request for the second fix was rejected. Since that rejection depends on the
+model's invalid answers, the run counts as failed rather than excluded (rule: a provider rejection
+after at least one model answer is a failure). With more fix iterations it might have succeeded,
+so this choice is conservative. Lowering max_tokens for this model only would have truncated its
+answers (it uses about 11,000 output tokens) and broken the identical setup. The first rejection
+crashed the benchmark before the failure was recorded, and that run was re-run. In total 12 requests
+were rejected; gpt-oss-20b ends with 8 scored runs, 7 of them successful. Run numbers are only file
+labels: gpt-oss-20b has no run 5 and continues up to run 9 because rejected runs were moved out.
