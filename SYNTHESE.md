@@ -51,8 +51,8 @@ Length of stay: median 3.29 h (IQR 2.26 to 4.54 h, max 16.11 h), rising with sev
 118, transfer 58.
 
 Limitation: about 1.5 % of events have no timestamp, at a similar rate for every activity, so
-dropping whole stays removes long stays slightly more often. Dropped and kept stays have the same
-severity (p = 0.36); the outcome test gives p = 0.040, which is not significant after a Bonferroni
+dropping whole stays removes long stays slightly more often. Dropped and kept stays show no detectable
+difference in severity (p = 0.36); the outcome test gives p = 0.040, which is not significant after a Bonferroni
 correction for two tests, and hospitalisation goes from 30.3 % of all stays to 29.6 % of kept stays.
 
 ## Task 2: reference model
@@ -69,8 +69,9 @@ hospitalisation or transfer. There is no loop.
 | Inductive Miner, noise 0.2 | 1.0000 | 100 % | 0.9431 | 0.9707 | 18 (6) |
 | POWL miner | 0.9999 | 100 % | 0.9431 | 0.9707 | 24 (12) |
 
-All three describe the same behaviour. Precision is below 1 mainly because the parallel
-Biologie/Imagerie block allows orders that are rare in the log. The POWL miner shows 0.9999 although
+All three describe the same behaviour. Precision is below 1 because, after a consultation,
+the model also allows a re-evaluation without any exam or specialist opinion, which never happens
+in the log. The POWL miner shows 0.9999 although
 every trace fits because pm4py's alignments count 1 per silent step (and 10,000 per real deviation),
 so fitness differences below 0.001 are ties.
 
