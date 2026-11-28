@@ -2,7 +2,15 @@
 
 ## Résumé
 
-(in French, to be written)
+Ce dépôt répond aux trois tâches du test technique HOPAL. Le code, les données nettoyées et les réponses des LLM permettent de tout reproduire (voir README.md).
+
+**Tâche 1 – Nettoyage.** Le journal brut (13 845 lignes, 2 040 identifiants) présentait des identifiants avec espace final, des variantes d'écriture des activités, des événements de test, deux formats d'horodatage, des doublons, des horodatages manquants, un décalage d'horloge de la ressource RADIO_2 (+60 min du 20 au 22 janvier), ainsi que des ressources et des niveaux CCMU manquants. Chaque anomalie est comptée et traitée (correction, suppression ou conservation), avec sa justification. Le journal nettoyé compte 12 157 événements, 1 802 passages, 12 activités et 31 variantes ; la durée médiane de séjour est de 3,3 h.
+
+**Tâche 2 – Modèle de référence.** L'Inductive Miner rejoue toutes les traces (fitness 1,00) avec une précision de 0,943 (F1 = 0,971, calculés par alignements).
+
+**Tâche 3 – Comparaison de LLM.** Quatre LLM reçoivent le même résumé du journal et répondent par un modèle POWL au format JSON, validé puis évalué sur le journal : Gemini 3.6 Flash (Google), gpt-oss-120b et gpt-oss-20b (OpenAI, même famille, deux tailles) et Qwen3.8-27B (Alibaba), avec 10 exécutions par modèle (8 pour gpt-oss-20b, à cause des limites du fournisseur). **Gemini 3.6 Flash construit le modèle le plus fidèle au journal** : ses 10 modèles obtiennent exactement les scores du modèle de référence (F1 = 0,971), et chacune de ses exécutions dépasse toutes celles des autres LLM (test de Mann-Whitney, p corrigé ≤ 0,001). Les trois autres ne se distinguent pas significativement sur le F1 ; leurs erreurs sont surtout sémantiques (étapes optionnelles rendues obligatoires, consultation oubliée). Aucun LLM ne fait mieux que l'Inductive Miner.
+
+L'application Streamlit (`app.py`) affiche le modèle de référence, interroge un LLM en direct et compare les résultats.
 
 ## Task 1: cleaning the log
 
@@ -83,7 +91,8 @@ from pm4py's own abstractions) instead of a text description, since the question
 the log.
 
 Output format. The LLM answers with a POWL model written in JSON (activity, silent step, choice,
-loop, partial order). The article asks for Python code that builds the model and executes it; here
+loop, partial order). In the article, the LLM writes Python code that calls a small set of
+predefined functions; the framework checks this code and executes it to build the POWL model. Here
 the JSON is parsed and validated, so no generated code is ever run, and every error can be
 classified (parse, schema, unknown activity, order).
 
@@ -158,16 +167,53 @@ labels: gpt-oss-20b has no run 5 and continues up to run 9 because rejected runs
 
 ## Results
 
-(to be written)
+All numbers come from outputs/llm_runs.csv, outputs/llm_summary.csv and outputs/stats_tests.csv. The Comparison tab of the app shows every run.
+
+| Model | Scored runs | Valid model | Valid first answer | F1 median | F1 mean ± sd | Fitness | Traces fitting | Precision |
+|---|---|---|---|---|---|---|---|---|
+| Gemini 3.6 Flash | 10 | 10 | 10 | 0.9707 | 0.9707 ± 0.0000 | 0.9999 | 100 % | 0.9431 |
+| gpt-oss-120b | 10 | 10 | 10 | 0.9528 | 0.9084 ± 0.1255 | 0.9829 | 81.4 % | 0.8577 |
+| gpt-oss-20b | 8 | 7 | 6 | 0.9314 | 0.8668 ± 0.1020 | 0.8541 | 23.8 % | 0.8843 |
+| Qwen3.8-27B | 10 | 10 | 6 | 0.9120 | 0.9041 ± 0.0435 | 0.8910 | 21.6 % | 0.9244 |
+| Inductive Miner (reference) | | | | 0.9707 | | 1.0000 | 100 % | 0.9431 |
+| Most frequent variant only | | | | 0.9169 | | 0.8466 | 17.9 % | 1.0000 |
+| Flower model | | | | 0.3213 | | 0.9998 | 100 % | 0.1914 |
+
+Fitness, traces fitting and precision are means over the successful runs.
+
+Statistical tests (F1 of the successful runs): Kruskal-Wallis rejects equal distributions (H = 24.0, p < 0.0001). In the pairwise Mann-Whitney tests with Holm correction over 6 pairs, Gemini 3.6 Flash is above each of the three other models (p_holm ≤ 0.0007, Cliff's delta = 1.0: every Gemini run is above every run of the other model). No other pair differs after correction (gpt-oss-120b vs Qwen3.8-27B: p = 0.045, p_holm = 0.135). The same holds when failed runs count as F1 = 0. On the share of fitting traces, Gemini is again above all three (p_holm ≤ 0.0036), gpt-oss-120b is above Qwen3.8-27B (p_holm = 0.0056, delta = 0.83), and gpt-oss-120b vs gpt-oss-20b is borderline (p_holm = 0.054, delta = 0.66).
+
+No model invented or misspelled an activity, and every answer was valid JSON. All validation errors were structural (schema or order). What the models got right and wrong:
+
+- Gemini 3.6 Flash: all 10 runs score exactly like the Inductive Miner model, and the runs inspected (1 and 8) describe the same process. Registration, triage and waiting come in sequence. The patient then either leaves without being seen, or has a consultation. After the consultation comes either one of the three outcomes directly, or optional exams (biology and imaging in any order, then an optional specialist opinion), re-evaluation and an outcome. Gemini also reproduces the reference's main imprecision: a consultation can be followed by re-evaluation without any exam, which never happens in the log.
+- gpt-oss-120b: always valid at the first answer, but less stable. Most runs are close to the reference. Typical deviations are a specialist opinion running concurrently with the exams, or exams modelled as a free loop (run 6, precision 0.83). Run 4 left out Consultation médicale altogether, so only the 118 "left without being seen" stays fit (6.6 %) and F1 drops to 0.56.
+- gpt-oss-20b: three of its seven valid models (runs 2, 3 and 7) write alternatives, such as leaving without being seen and the three outcomes, as separate nodes of a partial order. Every node of a partial order is executed, so these models require a patient to both leave without being seen and be consulted, and they fit 0 % of the traces. This misreads the semantics given in the prompt, and the validator cannot detect it.
+- Qwen3.8-27B: it needed the fix loop in 4 of 10 runs (an invented node type, wrong order references) and always repaired its answer within 3 iterations. Its models are strict: in most runs, biology and imaging (and sometimes the specialist opinion) are required together whenever exams take place, while in the log each exam is optional on its own. This gives a high precision (0.92) but few fitting traces (22 %). Its median F1 (0.912) is below that of the single most frequent path (0.917).
 
 ## Answer
 
-(to be written)
+Gemini 3.6 Flash builds the process model most faithful to the log. By the decision rule fixed before the analysis, it has the highest median F1, and it differs significantly from every other model after Holm correction. It was also the most reliable model (10 valid first answers out of 10) and the most stable (identical scores in all 10 runs). Its models are as faithful as the Inductive Miner's but not more: on this log, no LLM produced a model better than the classical algorithm.
+
+The other three models cannot be separated on F1 with 7 to 10 runs each. On the share of fitting traces, gpt-oss-120b does better than Qwen3.8-27B. Within the gpt-oss family, the larger model was more reliable (all first answers valid, against 6 of 8; no failure, against one) and fitted more traces (81 % against 24 %, borderline after correction), but its F1 is not significantly higher.
+
+Gemini is also the slowest, at 34 s per run on average against 4 to 11 s for the models served by Groq. Latency mostly reflects the provider's hardware, not the model.
 
 ## Limitations
 
-(to be written)
+- One synthetic log of a simple, almost sequential process with 31 variants. Real hospital logs are noisier and far more variable. One prompt and one temperature (1.0) were tested.
+- The LLMs see a complete summary of the log they are scored on (all 31 variants and the directly-follows graph), just as the Inductive Miner sees the whole log. The task is therefore generalising known behaviour, not discovering it. Results may differ when the summary has to be shortened for a larger log.
+- The models are hosted free-tier endpoints. Their exact IDs and run dates are recorded, but the providers can change them. The free-tier limits cost gpt-oss-20b two runs (8 scored instead of 10) and slowed Qwen3.8-27B down.
+- Gemini's size is not published, so comparisons with the open models mix family and size. The size effect is only measured inside the gpt-oss family.
+- With 7 to 10 runs per model, only large differences can be detected. The differences among the three weaker models remain unresolved.
+- F1 based on alignment fitness gives partial credit to traces that do not fit. The share of fitting traces and the three reference models are reported to keep this visible.
+- The metrics measure faithfulness to the log. They do not measure the clinical correctness or the readability of a model.
+- Cleaning choices shape the reference: 198 stays (9.9 %) were removed for missing timestamps, and the exact limits of the RADIO_2 clock fault cannot be identified (see Task 1).
+- Deviations from the plan are reported in the protocol section: the excluded Gemini 3.5 runs, the lost Gemini 3.6 pilot runs 2 and 3, and the provider rejections.
 
 ## Relation to the article
 
-(to be written)
+This work reuses the main ideas of Kourani et al. (2024): POWL as the intermediate representation, which guarantees sound models; the four prompting strategies (role, knowledge injection, a few-shot example, negative prompting); and an error loop that sends validation errors back to the LLM, with the article's limit of 5 iterations for critical errors.
+
+It differs in three ways. The input is a summary of an event log instead of a textual process description, so the result can be measured against the data. The LLM answers with JSON that is parsed and validated, instead of Python code that is executed, so no generated code ever runs. The evaluation is quantitative (alignment-based fitness and precision on the log, 10 runs per model and statistical tests), whereas the article inspected the generated models over 3 runs.
+
+Two observations echo the article. The error loop works: Qwen3.8-27B needed it in 4 of 10 runs and always recovered. And a sound model is not necessarily a faithful one: every model was sound by construction, yet the main failures were semantic (alternatives written as mandatory steps, a forgotten consultation), and only conformance checking against the log revealed them. In the article, GPT-4 clearly outperformed Gemini. Here a Gemini model is the strongest, but with two years and several model generations between the studies, this says nothing general about the two vendors.

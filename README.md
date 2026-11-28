@@ -91,4 +91,4 @@ token-replay values of models that use the same activity twice.
 
 ## Results
 
-See [SYNTHESE.md](SYNTHESE.md).
+Gemini 3.6 Flash produced the most faithful models. In all 10 runs, its model scores exactly like the Inductive Miner reference (F1 0.9707, every trace fitting), and every one of its runs is above every run of gpt-oss-120b, gpt-oss-20b and Qwen3.8-27B. No LLM did better than the Inductive Miner. Details, statistics and limitations are in [SYNTHESE.md](SYNTHESE.md).
